@@ -1,14 +1,14 @@
-# Georgian translation for gnome-sound-recorder.
-# Copyright (C) 2023 gnome-sound-recorder's COPYRIGHT HOLDER
-# This file is distributed under the same license as the gnome-sound-recorder package.
-# Ekaterine Papava <papava.e@gtu.ge>, 2023-2024.
+# Georgian translation for vocalis.
+# Copyright (C) 2023 vocalis' authors
+# This file is distributed under the same license as the vocalis package.
+# Ekaterine Papava <papava.e@gtu.ge>, 2023-2026.
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: gnome-sound-recorder master\n"
+"Project-Id-Version: vocalis\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/vocalis/issues/\n"
-"POT-Creation-Date: 2024-06-23 21:53+0000\n"
-"PO-Revision-Date: 2024-06-25 05:30+0200\n"
+"POT-Creation-Date: 2025-03-15 23:19+0000\n"
+"PO-Revision-Date: 2026-04-20 05:30+0200\n"
 "Last-Translator: Ekaterine Papava <papava.e@gtu.ge>\n"
 "Language-Team: Georgian <ka@li.org>\n"
 "Language: ka\n"
@@ -16,20 +16,20 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 3.3.2\n"
+"X-Generator: Poedit 3.9\n"
 
-#: data/app.drey.Vocalis.desktop.in.in:4
+#: data/app.drey.Vocalis.desktop.in.in:3
 #: data/app.drey.Vocalis.metainfo.xml.in.in:5 data/ui/window.ui:10
 #: src/application.ts:50 src/application.ts:167
 msgid "Vocalis"
 msgstr "Vocalis"
 
-#: data/app.drey.Vocalis.desktop.in.in:5
+#: data/app.drey.Vocalis.desktop.in.in:4
 msgid "Record sound via the microphone and play it back"
 msgstr "ჩაიწერეთ ხმა მიკროფონიდან და დაუკარით ის"
 
 #. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
-#: data/app.drey.Vocalis.desktop.in.in:10
+#: data/app.drey.Vocalis.desktop.in.in:9
 msgid "Audio;Application;Record;Sound Recorder;"
 msgstr ""
 "Audio;Application;Record;Sound Recorder;აუდიო;აპლიკაცია;ჩაწერა;ხმისჩაწერა;"
@@ -59,7 +59,6 @@ msgid "Supported audio formats:"
 msgstr "მხარდაჭერილი აუდიო ფორმატები:"
 
 #: data/app.drey.Vocalis.metainfo.xml.in.in:20
-#| msgid "Ogg Vorbis, Opus, FLAC, MP3 and MOV"
 msgid "Opus, FLAC, MP3 and MOV"
 msgstr "Opus, FLAC, MP3 და MOV"
 
@@ -172,19 +171,19 @@ msgctxt "shortcut window"
 msgid "Export"
 msgstr "გატანა"
 
-#: data/ui/recorder.ui:43
+#: data/ui/recorder.ui:50
 msgid "Resume Recording"
 msgstr "ჩაწერის გაგრძელება"
 
-#: data/ui/recorder.ui:61
+#: data/ui/recorder.ui:68
 msgid "Pause Recording"
 msgstr "ჩაწერის შეჩერება"
 
-#: data/ui/recorder.ui:78
+#: data/ui/recorder.ui:85
 msgid "Stop Recording"
 msgstr "ჩაწერის გაჩერება"
 
-#: data/ui/recorder.ui:98
+#: data/ui/recorder.ui:105
 msgid "Delete Recording"
 msgstr "ჩანაწერის წაშლა"
 
@@ -283,23 +282,23 @@ msgid "translator-credits"
 msgstr "temuri Doghonadze"
 
 #: src/recorder.ts:161
-#, c-format
+#, javascript-format
 msgid "Recording %d"
 msgstr "%d-ის ჩაწერა"
 
-#: src/recorderWidget.ts:139
+#: src/recorderWidget.ts:141
 msgid "Delete Recording?"
 msgstr "წავშალო ჩანაწერი?"
 
-#: src/recorderWidget.ts:140
+#: src/recorderWidget.ts:142
 msgid "This recording will not be saved."
 msgstr "ჩანაწერი არ შეინახება."
 
-#: src/recorderWidget.ts:143
+#: src/recorderWidget.ts:145
 msgid "_Resume"
 msgstr "_გაგრძელება"
 
-#: src/recorderWidget.ts:144
+#: src/recorderWidget.ts:146
 msgid "_Delete"
 msgstr "_წაშლა"
 
@@ -325,45 +324,22 @@ msgstr "დღეზე ნაკლების წინ"
 msgid "Yesterday"
 msgstr "გუშინ"
 
-#: src/utils.ts:55
-#, c-format
-msgid "%d day ago"
-msgid_plural "%d days ago"
-msgstr[0] "%d დღის წინ"
-msgstr[1] "%d დღის წინ"
-
 #: src/utils.ts:57
 msgid "Last week"
 msgstr "წინა კვირაში"
-
-#: src/utils.ts:59
-#, c-format
-msgid "%d week ago"
-msgid_plural "%d weeks ago"
-msgstr[0] "%d კვირის წინ"
-msgstr[1] "%d კვირის წინ"
 
 #: src/utils.ts:63
 msgid "Last month"
 msgstr "წინა თვეში"
 
-#: src/utils.ts:65
-#, c-format
-msgid "%d month ago"
-msgid_plural "%d months ago"
-msgstr[0] "%d თვის წინ"
-msgstr[1] "%d თვის წინ"
-
 #: src/utils.ts:69
 msgid "Last year"
 msgstr "შარშან"
 
-#: src/utils.ts:72
-#, c-format
-msgid "%d year ago"
-msgid_plural "%d years ago"
-msgstr[0] "%d წლის წინ"
-msgstr[1] "%d წლის წინ"
+#: src/window.ts:114
+#, javascript-format
+msgid "\"%s\" deleted"
+msgstr "\"%s\" წაიშალა"
 
 #: src/window.ts:116
 msgid "Recording deleted"
@@ -372,6 +348,30 @@ msgstr "ჩანაწერი წაშლილია"
 #: src/window.ts:224
 msgid "Undo"
 msgstr "დაბრუნება"
+
+#, c-format
+#~ msgid "%d day ago"
+#~ msgid_plural "%d days ago"
+#~ msgstr[0] "%d დღის წინ"
+#~ msgstr[1] "%d დღის წინ"
+
+#, c-format
+#~ msgid "%d week ago"
+#~ msgid_plural "%d weeks ago"
+#~ msgstr[0] "%d კვირის წინ"
+#~ msgstr[1] "%d კვირის წინ"
+
+#, c-format
+#~ msgid "%d month ago"
+#~ msgid_plural "%d months ago"
+#~ msgstr[0] "%d თვის წინ"
+#~ msgstr[1] "%d თვის წინ"
+
+#, c-format
+#~ msgid "%d year ago"
+#~ msgid_plural "%d years ago"
+#~ msgstr[0] "%d წლის წინ"
+#~ msgstr[1] "%d წლის წინ"
 
 #~ msgid "Sound Recorder"
 #~ msgstr "ხმის ჩამწერი"
