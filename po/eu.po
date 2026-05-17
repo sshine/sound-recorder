@@ -3,14 +3,14 @@
 # This file is distributed under the same license as the PACKAGE package.
 #
 # Iñaki Larrañaga Murgoitio <dooteo@zundan.com>, 2014, 2015, 2016, 2017, 2019.
-# Asier Sarasua Garmendia <asiersarasua@ni.eus>, 2020, 2021.
+# Asier Saratsua Garmendia <asiersarasua@ni.eus>, 2020, 2021, 2025.
 #
 msgid ""
 msgstr "Project-Id-Version: gnome-sound-recorder master\n"
-"Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/gnome-sound-recorder/issues\n"
-"POT-Creation-Date: 2021-02-14 20:23+0000\n"
-"PO-Revision-Date: 2021-03-15 22:50+0200\n"
-"Last-Translator: Asier Sarasua Garmendia <asiersarasua@ni.eus>\n"
+"Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/vocalis/issues/\n"
+"POT-Creation-Date: 2025-03-15 23:19+0000\n"
+"PO-Revision-Date: 2026-05-17 22:50+0200\n"
+"Last-Translator: Asier Saratsua Garmendia <asiersarasua@ni.eus>\n"
 "Language-Team: Basque <librezale@librezale.eus>\n"
 "Language: eu\n"
 "MIME-Version: 1.0\n"
@@ -18,360 +18,382 @@ msgstr "Project-Id-Version: gnome-sound-recorder master\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 
-#: data/appdata/org.gnome.SoundRecorder.metainfo.xml.in.in:5
-#: data/org.gnome.SoundRecorder.desktop.in.in:4 data/ui/window.ui:28
-#: src/application.js:32
-msgid "Sound Recorder"
-msgstr "Soinu grabatzailea"
+#: data/app.drey.Vocalis.desktop.in.in:3
+#: data/app.drey.Vocalis.metainfo.xml.in.in:5 data/ui/window.ui:10
+#: src/application.ts:50 src/application.ts:167
+msgid "Vocalis"
+msgstr "Vocalis"
 
-#: data/appdata/org.gnome.SoundRecorder.metainfo.xml.in.in:6
-msgid "A simple, modern sound recorder for GNOME"
-msgstr "GNOMEren interfaze xume eta modernoa duen soinu-grabatzailea"
-
-#: data/appdata/org.gnome.SoundRecorder.metainfo.xml.in.in:10
-msgid ""
-"Sound Recorder provides a simple and modern interface that provides a "
-"straight-forward way to record and play audio. It allows you to do basic "
-"editing, and create voice memos."
-msgstr "Soinu-grabatzaileak interfaze xume eta modernoa eskaintzen du audioa grabatzeko eta erreproduzitzeko zuzeneko moduarekin. Oinarrizko edizioa baimentzen du, baita ahotsezko zirkularrak sortzea ere."
-
-#: data/appdata/org.gnome.SoundRecorder.metainfo.xml.in.in:15
-msgid ""
-"Sound Recorder automatically handles the saving process so that you do not "
-"need to worry about accidentally discarding the previous recording."
-msgstr "Soinu grabatzaileak automatikoki gordetzeko prozesua kudeatzen duenez, ez duzu kezkatu beharrik aurreko grabazioa ezuste batean baztertuz gero."
-
-#: data/appdata/org.gnome.SoundRecorder.metainfo.xml.in.in:19
-msgid "Supported audio formats:"
-msgstr "Onartutako audio-formatuak:"
-
-#: data/appdata/org.gnome.SoundRecorder.metainfo.xml.in.in:21
-msgid "Ogg Vorbis, Opus, FLAC, MP3 and MOV"
-msgstr "Ogg Vorbis, Opus, FLAC, MP3 eta MOV"
-
-#: data/appdata/org.gnome.SoundRecorder.metainfo.xml.in.in:94
-msgid "The GNOME Project"
-msgstr "GNOME proiektua"
-
-#: data/org.gnome.SoundRecorder.desktop.in.in:5
+#: data/app.drey.Vocalis.desktop.in.in:4
 msgid "Record sound via the microphone and play it back"
 msgstr "Grabatu soinua mikrofonoarekin eta erreproduzitu."
 
 #. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
-#: data/org.gnome.SoundRecorder.desktop.in.in:10
-msgid "Audio;Application;Record;"
-msgstr "Audioa;Aplikazioa;Grabaketa;"
+#: data/app.drey.Vocalis.desktop.in.in:9
+msgid "Audio;Application;Record;Sound Recorder;"
+msgstr "Audioa;Aplikazioa;Grabaketa;;Soinu-grabatzailea;"
 
-#: data/org.gnome.SoundRecorder.gschema.xml.in:15
+#: data/app.drey.Vocalis.metainfo.xml.in.in:6
+msgid "Take notes with your voice"
+msgstr "Hartu oharrak zure ahotsarekin"
+
+#: data/app.drey.Vocalis.metainfo.xml.in.in:10
+msgid ""
+"Vocalis provides a simple and modern interface that provides a straight-"
+"forward way to record and play voice memos."
+msgstr "Vocalis aplikazioak interfaze xume eta modernoa eskaintzen du audioa zuzenean grabatu eta erreproduzitzeko."
+
+#: data/app.drey.Vocalis.metainfo.xml.in.in:14
+msgid ""
+"Vocalis automatically handles the saving process so that you do not need to "
+"worry about accidentally discarding the previous recording."
+msgstr "Vocalisek gordetzeko prozesua automatikoki kudeatzen duenez, ez duzu kezkatu beharrik aurreko grabazioa konturatu gabe ezabatzeaz."
+
+#: data/app.drey.Vocalis.metainfo.xml.in.in:18
+msgid "Supported audio formats:"
+msgstr "Onartutako audio-formatuak:"
+
+#: data/app.drey.Vocalis.metainfo.xml.in.in:20
+msgid "Opus, FLAC, MP3 and MOV"
+msgstr "Opus, FLAC, MP3 eta MOV"
+
+#: data/app.drey.Vocalis.metainfo.xml.in.in:41
+msgid "Christopher Davis"
+msgstr "Christopher Davis"
+
+#: data/app.drey.Vocalis.gschema.xml.in:15
 msgid "Window size"
 msgstr "Leihoaren tamaina"
 
-#: data/org.gnome.SoundRecorder.gschema.xml.in:16
+#: data/app.drey.Vocalis.gschema.xml.in:16
 msgid "Window size (width and height)."
 msgstr "Leihoaren tamaina (zabalera eta altuera)."
 
-#: data/org.gnome.SoundRecorder.gschema.xml.in:20
+#: data/app.drey.Vocalis.gschema.xml.in:20
 msgid "Window position"
 msgstr "Leihoaren posizioa"
 
-#: data/org.gnome.SoundRecorder.gschema.xml.in:21
+#: data/app.drey.Vocalis.gschema.xml.in:21
 msgid "Window position (x and y)."
 msgstr "Leihoaren posizioa (x eta y)."
 
-#: data/org.gnome.SoundRecorder.gschema.xml.in:25
+#: data/app.drey.Vocalis.gschema.xml.in:25
 msgid "Maps media types to audio encoder preset names."
 msgstr "Multimedia motak kodetzaileak aurrezarritako izenetara mapatzen ditu."
 
-#: data/org.gnome.SoundRecorder.gschema.xml.in:26
+#: data/app.drey.Vocalis.gschema.xml.in:26
 msgid ""
 "Maps media types to audio encoder preset names. If there is no mapping set, "
 "the default encoder settings will be used."
 msgstr "Multimedia motak kodetzaileak aurrezarritako izenetara mapatzen ditu. Mapaketaren ezarpenik ez badago, kodetzaile lehenetsiaren ezarpenak erabiliko dira."
 
-#: data/org.gnome.SoundRecorder.gschema.xml.in:30
+#: data/app.drey.Vocalis.gschema.xml.in:30
 msgid "Available channels"
 msgstr "Kanal erabilgarriak"
 
-#: data/org.gnome.SoundRecorder.gschema.xml.in:31
+#: data/app.drey.Vocalis.gschema.xml.in:31
 msgid ""
 "Maps available channels. If there is not no mapping set, stereo channel will "
 "be used by default."
 msgstr "Mapatu kanal erabilgarriak. Maparik ez balego ezarrita, kanal estereoa erabiliko litzateke."
 
-#: data/ui/help-overlay.ui:15
+#: data/ui/help-overlay.ui:11
 msgctxt "shortcut window"
 msgid "General"
 msgstr "Orokorra"
 
-#: data/ui/help-overlay.ui:20
+#: data/ui/help-overlay.ui:15
 msgctxt "shortcut window"
 msgid "Record"
 msgstr "Grabatu"
 
-#: data/ui/help-overlay.ui:27
+#: data/ui/help-overlay.ui:21
 msgctxt "shortcut window"
 msgid "Stop Recording"
 msgstr "Gelditu grabatzea"
 
-#: data/ui/help-overlay.ui:34
+#: data/ui/help-overlay.ui:27
 msgctxt "shortcut window"
 msgid "Play / Pause / Resume"
 msgstr "Erreproduzitu / pausarazi / berrabiarazi"
 
-#: data/ui/help-overlay.ui:42
+#: data/ui/help-overlay.ui:34
 msgctxt "shortcut window"
 msgid "Delete"
 msgstr "Ezabatu"
 
-#: data/ui/help-overlay.ui:49
+#: data/ui/help-overlay.ui:40
 msgctxt "shortcut window"
-msgid "Open menu"
-msgstr "Ireki menua"
+msgid "Open Main Menu"
+msgstr "Ireki menu nagusia"
 
-#: data/ui/help-overlay.ui:56
+#: data/ui/help-overlay.ui:46
 msgctxt "shortcut window"
-msgid "Keyboard shortcuts"
+msgid "Keyboard Shortcuts"
 msgstr "Laster-teklak"
 
-#: data/ui/help-overlay.ui:63
+#: data/ui/help-overlay.ui:52
 msgctxt "shortcut window"
 msgid "Quit"
 msgstr "Irten"
 
-#: data/ui/help-overlay.ui:71
+#: data/ui/help-overlay.ui:59
 msgctxt "shortcut window"
 msgid "Recording"
 msgstr "Grabatzen"
 
-#: data/ui/help-overlay.ui:76
+#: data/ui/help-overlay.ui:63
 msgctxt "shortcut window"
 msgid "Seek Backward"
 msgstr "Bilatu atzerantz"
 
-#: data/ui/help-overlay.ui:83
+#: data/ui/help-overlay.ui:69
 msgctxt "shortcut window"
 msgid "Seek Forward"
 msgstr "Bilatu aurrerantz"
 
-#: data/ui/help-overlay.ui:90
+#: data/ui/help-overlay.ui:75
 msgctxt "shortcut window"
 msgid "Rename"
 msgstr "Aldatu izena"
 
-#: data/ui/help-overlay.ui:97
+#: data/ui/help-overlay.ui:81
 msgctxt "shortcut window"
 msgid "Export"
 msgstr "Esportatu"
 
-#: data/ui/recorder.ui:72
+#: data/ui/recorder.ui:50
 msgid "Resume Recording"
 msgstr "Jarraitu grabatzen"
 
-#: data/ui/recorder.ui:96
+#: data/ui/recorder.ui:68
 msgid "Pause Recording"
 msgstr "Pausatu grabatzea"
 
-#: data/ui/recorder.ui:128
+#: data/ui/recorder.ui:85
 msgid "Stop Recording"
 msgstr "Gelditu grabatzea"
 
-#: data/ui/recorder.ui:157
+#: data/ui/recorder.ui:105
 msgid "Delete Recording"
 msgstr "Ezabatu grabazioa"
 
-#: data/ui/row.ui:165 data/ui/row.ui:444
-msgid "Export"
-msgstr "Esportatu"
-
-#: data/ui/row.ui:189 data/ui/row.ui:440
-msgid "Rename"
-msgstr "Aldatu izena"
-
-#: data/ui/row.ui:241
-msgid "Save"
-msgstr "Gorde"
-
-#: data/ui/row.ui:278 src/recorderWidget.js:100
+#: data/ui/row.ui:109
 msgid "Delete"
 msgstr "Ezabatu"
 
-#: data/ui/row.ui:313
+#: data/ui/row.ui:129
 msgid "Seek 10s Backward"
 msgstr "Bilatu 10 atzerantz"
 
-#: data/ui/row.ui:341
+#: data/ui/row.ui:147
 msgid "Play"
 msgstr "Erreproduzitu"
 
-#: data/ui/row.ui:367
+#: data/ui/row.ui:171
 msgid "Pause"
 msgstr "Pausarazi"
 
-#: data/ui/row.ui:399
+#: data/ui/row.ui:194
 msgid "Seek 10s Forward"
 msgstr "Bilatu 10 aurrerantz"
 
-#: data/ui/window.ui:60
+#: data/ui/row.ui:221 data/ui/row.ui:298
+msgid "Export"
+msgstr "Esportatu"
+
+#: data/ui/row.ui:234 data/ui/row.ui:294
+msgid "Rename"
+msgstr "Aldatu izena"
+
+#: data/ui/row.ui:268
+msgid "Save"
+msgstr "Gorde"
+
+#: data/ui/window.ui:24
 msgid "Record"
 msgstr "Grabatu"
 
-#: data/ui/window.ui:149
+#: data/ui/window.ui:37
+msgid "Main Menu"
+msgstr "Menu nagusia"
+
+#: data/ui/window.ui:56
 msgid "Add Recordings"
 msgstr "Gehitu grabazioak"
 
-#: data/ui/window.ui:166
+#: data/ui/window.ui:57
 msgid "Use the <b>Record</b> button to make sound recordings"
 msgstr "Erabili <b>Grabatu</b> botoia soinuak grabatzeko"
 
-#: data/ui/window.ui:237
-msgid "Undo"
-msgstr "Desegin"
-
-#: data/ui/window.ui:254
-msgid "Close"
-msgstr "Itxi"
-
-#: data/ui/window.ui:290
+#: data/ui/window.ui:93
 msgid "Preferred Format"
 msgstr "Formatu hobetsia"
 
-#: data/ui/window.ui:292
+#: data/ui/window.ui:95
 msgid "Vorbis"
 msgstr "Vorbis"
 
-#: data/ui/window.ui:297
+#: data/ui/window.ui:100
 msgid "Opus"
 msgstr "Opus"
 
-#: data/ui/window.ui:302
+#: data/ui/window.ui:105
 msgid "FLAC"
 msgstr "FLAC"
 
-#: data/ui/window.ui:307
+#: data/ui/window.ui:110
 msgid "MP3"
 msgstr "MP3"
 
-#: data/ui/window.ui:313
+#: data/ui/window.ui:116
 msgid "Audio Channel"
 msgstr "Audioaren kanala"
 
-#: data/ui/window.ui:315
+#: data/ui/window.ui:118
 msgid "Stereo"
 msgstr "Estereoa"
 
-#: data/ui/window.ui:320
+#: data/ui/window.ui:123
 msgid "Mono"
 msgstr "Monoa"
 
-#: data/ui/window.ui:327
+#: data/ui/window.ui:130
 msgid "_Keyboard Shortcuts"
 msgstr "Las_ter-teklak"
 
-#: data/ui/window.ui:332
-msgid "About Sound Recorder"
-msgstr "Soinu grabatzaileari buruz"
+#: data/ui/window.ui:135
+msgid "About Vocalis"
+msgstr "Vocalis aplikazioari buruz"
 
 #. Translators: Replace "translator-credits" with your names, one name per line
-#: src/application.js:130
+#: src/application.ts:184
 msgid "translator-credits"
 msgstr "translator-credits"
 
-#: src/application.js:132
-msgid "A Sound Recording Application for GNOME"
-msgstr "Soinua grabatzeko aplikazio bat GNOMErako"
-
-#. Translators: ""Recording %d"" is the default name assigned to a file created
-#. by the application (for example, "Recording 1").
-#: src/recorder.js:113
+#: src/recorder.ts:161
 #, javascript-format
 msgid "Recording %d"
 msgstr "%d grabatzen"
 
-#: src/recorderWidget.js:94
-msgid "Delete recording?"
+#: src/recorderWidget.ts:141
+msgid "Delete Recording?"
 msgstr "Ezabatu grabazioa?"
 
-#: src/recorderWidget.js:95
+#: src/recorderWidget.ts:142
 msgid "This recording will not be saved."
 msgstr "Grabazioa ez da gordeko."
 
-#: src/recorderWidget.js:99
-msgid "Resume"
-msgstr "Berrekin"
+#: src/recorderWidget.ts:145
+msgid "_Resume"
+msgstr "_Jarraitu"
 
-#. Necessary code to move old recordings into the new location for few releases
-#. FIXME: Remove by 3.40/3.42
-#: src/recordingList.js:42
-msgid "Recordings"
-msgstr "Grabazioak"
+#: src/recorderWidget.ts:146
+msgid "_Delete"
+msgstr "Ez_abatu"
 
-#. Translators: ""%s (Old)"" is the new name assigned to a file moved from
-#. the old recordings location
-#: src/recordingList.js:59
-#, javascript-format
-msgid "%s (Old)"
-msgstr "%s (zaharra)"
-
-#: src/row.js:71
+#: src/row.ts:139
 msgid "Export Recording"
 msgstr "Esportatu grabazioa"
 
-#: src/row.js:71
+#: src/row.ts:142
 msgid "_Export"
 msgstr "_Esportatu"
 
-#: src/row.js:71
+#: src/row.ts:143
 msgid "_Cancel"
 msgstr "_Utzi"
 
-#: src/utils.js:48
+#. The fallback here should never be seen, but we want it here
+#. for type safety purposes
+#: src/utils.ts:50
+msgid "Less than a day ago"
+msgstr "Duela egun bat baino gutxiago"
+
+#: src/utils.ts:52
 msgid "Yesterday"
 msgstr "Atzo"
 
-#: src/utils.js:50
-#, javascript-format
-msgid "%d day ago"
-msgid_plural "%d days ago"
-msgstr[0] "Duela egun %d"
-msgstr[1] "Duela %d egun"
-
-#: src/utils.js:52
+#: src/utils.ts:57
 msgid "Last week"
 msgstr "Azken astea"
 
-#: src/utils.js:54
-#, javascript-format
-msgid "%d week ago"
-msgid_plural "%d weeks ago"
-msgstr[0] "Duela aste %d"
-msgstr[1] "Duela %d aste"
-
-#: src/utils.js:56
+#: src/utils.ts:63
 msgid "Last month"
 msgstr "Azken hilabetea"
 
-#: src/utils.js:58
-#, javascript-format
-msgid "%d month ago"
-msgid_plural "%d months ago"
-msgstr[0] "Duela hilabete %d"
-msgstr[1] "Duela %d hilabete"
-
-#: src/utils.js:60
+#: src/utils.ts:69
 msgid "Last year"
 msgstr "Azken urtea"
 
-#: src/utils.js:62
-#, javascript-format
-msgid "%d year ago"
-msgid_plural "%d years ago"
-msgstr[0] "Duela urte %d"
-msgstr[1] "Duela %d urte"
-
-#: src/window.js:71
+#: src/window.ts:114
 #, javascript-format
 msgid "\"%s\" deleted"
 msgstr "\"%s\" ezabatuta"
+
+#: src/window.ts:116
+msgid "Recording deleted"
+msgstr "Grabazioa ezabatu da"
+
+#: src/window.ts:224
+msgid "Undo"
+msgstr "Desegin"
+
+#~ msgid "Sound Recorder"
+#~ msgstr "Soinu grabatzailea"
+
+#~ msgid "A simple, modern sound recorder for GNOME"
+#~ msgstr "GNOMEren interfaze xume eta modernoa duen soinu-grabatzailea"
+
+#~ msgid "The GNOME Project"
+#~ msgstr "GNOME proiektua"
+
+#~ msgctxt "shortcut window"
+#~ msgid "Keyboard shortcuts"
+#~ msgstr "Laster-teklak"
+
+#~ msgid "Close"
+#~ msgstr "Itxi"
+
+#~ msgid "About Sound Recorder"
+#~ msgstr "Soinu grabatzaileari buruz"
+
+#~ msgid "A Sound Recording Application for GNOME"
+#~ msgstr "Soinua grabatzeko aplikazio bat GNOMErako"
+
+#~ msgid "Delete recording?"
+#~ msgstr "Ezabatu grabazioa?"
+
+#~ msgid "Recordings"
+#~ msgstr "Grabazioak"
+
+#, javascript-format
+#~ msgid "%s (Old)"
+#~ msgstr "%s (zaharra)"
+
+#, javascript-format
+#~ msgid "%d day ago"
+#~ msgid_plural "%d days ago"
+#~ msgstr[0] "Duela egun %d"
+#~ msgstr[1] "Duela %d egun"
+
+#, javascript-format
+#~ msgid "%d week ago"
+#~ msgid_plural "%d weeks ago"
+#~ msgstr[0] "Duela aste %d"
+#~ msgstr[1] "Duela %d aste"
+
+#, javascript-format
+#~ msgid "%d month ago"
+#~ msgid_plural "%d months ago"
+#~ msgstr[0] "Duela hilabete %d"
+#~ msgstr[1] "Duela %d hilabete"
+
+#, javascript-format
+#~ msgid "%d year ago"
+#~ msgid_plural "%d years ago"
+#~ msgstr[0] "Duela urte %d"
+#~ msgstr[1] "Duela %d urte"
 
 #~ msgid "Cancel Recording"
 #~ msgstr "Utzi grabatzeari"
