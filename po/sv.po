@@ -1,15 +1,15 @@
 # Swedish translation for vocalis.
-# Copyright © 2014-2024 vocalis's COPYRIGHT HOLDER
+# Copyright © 2014-2026 vocalis's COPYRIGHT HOLDER
 # This file is distributed under the same license as the vocalis package.
-# Anders Jonsson <anders.jonsson@norsjovallen.se>, 2014, 2015, 2016, 2017, 2019, 2020, 2024.
+# Anders Jonsson <anders.jonsson@norsjovallen.se>, 2014, 2015, 2016, 2017, 2019, 2020, 2024, 2026.
 # Sebastian Rasmussen <sebras@gmail.com>, 2014.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: vocalis main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/vocalis/issues/\n"
-"POT-Creation-Date: 2024-06-23 21:53+0000\n"
-"PO-Revision-Date: 2024-06-24 00:27+0200\n"
+"POT-Creation-Date: 2025-03-15 23:19+0000\n"
+"PO-Revision-Date: 2026-06-06 20:19+0200\n"
 "Last-Translator: Anders Jonsson <anders.jonsson@norsjovallen.se>\n"
 "Language-Team: Swedish <tp-sv@listor.tp-sv.se>\n"
 "Language: sv\n"
@@ -17,20 +17,20 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 3.4.2\n"
+"X-Generator: Poedit 3.9\n"
 
-#: data/app.drey.Vocalis.desktop.in.in:4
+#: data/app.drey.Vocalis.desktop.in.in:3
 #: data/app.drey.Vocalis.metainfo.xml.in.in:5 data/ui/window.ui:10
 #: src/application.ts:50 src/application.ts:167
 msgid "Vocalis"
 msgstr "Vocalis"
 
-#: data/app.drey.Vocalis.desktop.in.in:5
+#: data/app.drey.Vocalis.desktop.in.in:4
 msgid "Record sound via the microphone and play it back"
 msgstr "Spela in ljud via mikrofonen och spela upp det"
 
 #. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
-#: data/app.drey.Vocalis.desktop.in.in:10
+#: data/app.drey.Vocalis.desktop.in.in:9
 msgid "Audio;Application;Record;Sound Recorder;"
 msgstr "Ljud;Program;Applikation;Inspelning;Spela in;Ljudinspelare;"
 
@@ -171,19 +171,19 @@ msgctxt "shortcut window"
 msgid "Export"
 msgstr "Exportera"
 
-#: data/ui/recorder.ui:43
+#: data/ui/recorder.ui:50
 msgid "Resume Recording"
 msgstr "Återuppta inspelning"
 
-#: data/ui/recorder.ui:61
+#: data/ui/recorder.ui:68
 msgid "Pause Recording"
 msgstr "Pausa inspelning"
 
-#: data/ui/recorder.ui:78
+#: data/ui/recorder.ui:85
 msgid "Stop Recording"
 msgstr "Stoppa inspelning"
 
-#: data/ui/recorder.ui:98
+#: data/ui/recorder.ui:105
 msgid "Delete Recording"
 msgstr "Ta bort inspelning"
 
@@ -233,7 +233,7 @@ msgstr "Lägg till inspelningar"
 
 #: data/ui/window.ui:57
 msgid "Use the <b>Record</b> button to make sound recordings"
-msgstr "Använd knappen <b>Inspelning</b> för att göra ljudinspelningar"
+msgstr "Använd knappen <b>Spela in</b> för att göra ljudinspelningar"
 
 #: data/ui/window.ui:93
 msgid "Preferred Format"
@@ -286,23 +286,23 @@ msgstr ""
 "<tp-sv@listor.tp-sv.se>."
 
 #: src/recorder.ts:161
-#, c-format
+#, javascript-format
 msgid "Recording %d"
 msgstr "Inspelning %d"
 
-#: src/recorderWidget.ts:139
+#: src/recorderWidget.ts:141
 msgid "Delete Recording?"
 msgstr "Ta bort inspelning?"
 
-#: src/recorderWidget.ts:140
+#: src/recorderWidget.ts:142
 msgid "This recording will not be saved."
 msgstr "Denna inspelning kommer inte att sparas."
 
-#: src/recorderWidget.ts:143
+#: src/recorderWidget.ts:145
 msgid "_Resume"
 msgstr "Åte_ruppta"
 
-#: src/recorderWidget.ts:144
+#: src/recorderWidget.ts:146
 msgid "_Delete"
 msgstr "_Ta bort"
 
@@ -326,47 +326,24 @@ msgstr "Mindre än en dag sedan"
 
 #: src/utils.ts:52
 msgid "Yesterday"
-msgstr "Igår"
-
-#: src/utils.ts:55
-#, c-format
-msgid "%d day ago"
-msgid_plural "%d days ago"
-msgstr[0] "%d dag sedan"
-msgstr[1] "%d dagar sedan"
+msgstr "I går"
 
 #: src/utils.ts:57
 msgid "Last week"
 msgstr "Förra veckan"
 
-#: src/utils.ts:59
-#, c-format
-msgid "%d week ago"
-msgid_plural "%d weeks ago"
-msgstr[0] "%d vecka sedan"
-msgstr[1] "%d veckor sedan"
-
 #: src/utils.ts:63
 msgid "Last month"
 msgstr "Förra månaden"
-
-#: src/utils.ts:65
-#, c-format
-msgid "%d month ago"
-msgid_plural "%d months ago"
-msgstr[0] "%d månad sedan"
-msgstr[1] "%d månader sedan"
 
 #: src/utils.ts:69
 msgid "Last year"
 msgstr "Förra året"
 
-#: src/utils.ts:72
-#, c-format
-msgid "%d year ago"
-msgid_plural "%d years ago"
-msgstr[0] "%d år sedan"
-msgstr[1] "%d år sedan"
+#: src/window.ts:114
+#, javascript-format
+msgid "\"%s\" deleted"
+msgstr "”%s” togs bort"
 
 #: src/window.ts:116
 msgid "Recording deleted"
@@ -375,162 +352,3 @@ msgstr "Inspelning borttagen"
 #: src/window.ts:224
 msgid "Undo"
 msgstr "Ångra"
-
-#~ msgid "Sound Recorder"
-#~ msgstr "Ljudinspelare"
-
-#~ msgid "A simple, modern sound recorder for GNOME"
-#~ msgstr "En enkel, modern ljudinspelare för GNOME"
-
-#~ msgid "The GNOME Project"
-#~ msgstr "GNOME-projektet"
-
-#~ msgctxt "shortcut window"
-#~ msgid "Keyboard shortcuts"
-#~ msgstr "Tangentbordsgenvägar"
-
-#~ msgid "Close"
-#~ msgstr "Stäng"
-
-#~ msgid "M4A"
-#~ msgstr "M4A"
-
-#~ msgid "About Sound Recorder"
-#~ msgstr "Om Ljudinspelare"
-
-#~ msgid "A Sound Recording Application for GNOME"
-#~ msgstr "Ett ljudinspelningsprogram för GNOME"
-
-#~ msgid "Delete recording?"
-#~ msgstr "Ta bort inspelning?"
-
-#~ msgid "Recordings"
-#~ msgstr "Inspelningar"
-
-#, javascript-format
-#~ msgid "%s (Old)"
-#~ msgstr "%s (Gammal)"
-
-#, javascript-format
-#~ msgid "\"%s\" deleted"
-#~ msgstr "”%s” togs bort"
-
-#~ msgctxt "shortcut window"
-#~ msgid "Delete Recording"
-#~ msgstr "Ta bort inspelning"
-
-#~ msgctxt "shortcut window"
-#~ msgid "Rename Recording"
-#~ msgstr "Byt namn på inspelning"
-
-#~ msgid "Microphone volume level"
-#~ msgstr "Volymnivå för mikrofon"
-
-#~ msgid "Microphone volume level."
-#~ msgstr "Volymnivå för mikrofon."
-
-#~ msgid "Speaker volume level"
-#~ msgstr "Volymnivå för högtalare"
-
-#~ msgid "Speaker volume level."
-#~ msgstr "Volymnivå för högtalare."
-
-#~ msgid "Done"
-#~ msgstr "Klar"
-
-#~ msgid "Preferences"
-#~ msgstr "Inställningar"
-
-#~ msgid "Default mode"
-#~ msgstr "Standardläge"
-
-#~ msgid "Volume"
-#~ msgstr "Volym"
-
-#~ msgid "Microphone"
-#~ msgstr "Mikrofon"
-
-#~ msgid "File Name"
-#~ msgstr "Filnamn"
-
-#~ msgid "Source"
-#~ msgstr "Källa"
-
-#~ msgid "Date Modified"
-#~ msgstr "Ändrad"
-
-#~ msgid "Date Created"
-#~ msgstr "Skapad"
-
-#~ msgid "Media Type"
-#~ msgstr "Mediatyp"
-
-#~ msgid "Unknown"
-#~ msgstr "Okänd"
-
-#~ msgid "Info"
-#~ msgstr "Info"
-
-#~ msgid "Details"
-#~ msgstr "Detaljer"
-
-#~ msgid "Sound Recorder started"
-#~ msgstr "Ljudinspelare startad"
-
-#~ msgid "Unable to create Recordings directory."
-#~ msgstr "Kunde inte skapa katalogen Inspelningar."
-
-#~ msgid "Please install the GStreamer 1.0 PulseAudio plugin."
-#~ msgstr "Installera GStreamer 1.0 PulseAudio-insticksmodulen."
-
-#~ msgid "Your audio capture settings are invalid."
-#~ msgstr "Dina inställningar för ljudfångst är ogiltiga."
-
-#~ msgid "Not all elements could be created."
-#~ msgstr "Alla element kunde inte skapas."
-
-#~ msgid "Not all of the elements were linked."
-#~ msgstr "Alla element länkades inte."
-
-#~ msgid ""
-#~ "Unable to set the pipeline \n"
-#~ " to the recording state."
-#~ msgstr ""
-#~ "Kunde inte ställa in rörledningen \n"
-#~ " till inspelningsläget."
-
-#~ msgid "Recording from %F %A at %T"
-#~ msgstr "Inspelning från %A %F, %T"
-
-#~ msgid "org.gnome.SoundRecorder"
-#~ msgstr "org.gnome.SoundRecorder"
-
-#~ msgid "SoundRecorder"
-#~ msgstr "Ljudinspelare"
-
-#~ msgctxt "Media Type"
-#~ msgid "Type"
-#~ msgstr "Typ"
-
-#~ msgid "Recording…"
-#~ msgstr "Spelar in…"
-
-#~ msgid "%d Recorded Sound"
-#~ msgid_plural "%d Recorded Sounds"
-#~ msgstr[0] "%d inspelat ljud"
-#~ msgstr[1] "%d inspelade ljud"
-
-#~ msgid "No Recorded Sounds"
-#~ msgstr "Inga inspelade ljud"
-
-#~ msgid "MOV"
-#~ msgstr "MOV"
-
-#~ msgid "Load More"
-#~ msgstr "Läs in fler"
-
-#~ msgid "No Media Profile was set."
-#~ msgstr "Ingen mediaprofil var inställd."
-
-#~ msgid "Clip %d"
-#~ msgstr "Klipp %d"
