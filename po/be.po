@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/vocalis/issues/\n"
-"POT-Creation-Date: 2025-05-10 22:50+0000\n"
-"PO-Revision-Date: 2025-05-31 17:43+0300\n"
+"POT-Creation-Date: 2025-03-15 23:19+0000\n"
+"PO-Revision-Date: 2026-08-21 12:54+0300\n"
 "Last-Translator: Yuras Shumovich <shumovichy@gmail.com>\n"
 "Language-Team: \n"
 "Language: be_BY\n"
@@ -17,24 +17,24 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
-"X-Generator: Poedit 3.5\n"
+"X-Generator: Poedit 3.9\n"
 
-#: data/app.drey.Vocalis.desktop.in.in:4
+#: data/app.drey.Vocalis.desktop.in.in:3
 #: data/app.drey.Vocalis.metainfo.xml.in.in:5 data/ui/window.ui:10
 #: src/application.ts:50 src/application.ts:167
 msgid "Vocalis"
 msgstr "Vocalis"
 
-#: data/app.drey.Vocalis.desktop.in.in:5
+#: data/app.drey.Vocalis.desktop.in.in:4
 msgid "Record sound via the microphone and play it back"
 msgstr "Запіс гуку праз мікрафон і прайграванне запісу"
 
 #. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
-#: data/app.drey.Vocalis.desktop.in.in:10
+#: data/app.drey.Vocalis.desktop.in.in:9
 msgid "Audio;Application;Record;Sound Recorder;"
 msgstr ""
-"Audio;Application;Record;Sound Recorder;Аўдыя;Запіс;Гуку;Гуказапіс;"
-"Аўдыязапіс;"
+"Audio;Application;Record;Sound "
+"Recorder;Аўдыя;Запіс;Гуку;Гуказапіс;Аўдыязапіс;"
 
 #: data/app.drey.Vocalis.metainfo.xml.in.in:6
 msgid "Take notes with your voice"
@@ -284,7 +284,7 @@ msgid "translator-credits"
 msgstr "Uladzimir Manulenka <vlma@tut.by>"
 
 #: src/recorder.ts:161
-#, c-format
+#, javascript-format
 msgid "Recording %d"
 msgstr "Запіс %d"
 
@@ -326,49 +326,22 @@ msgstr "Менш за дзень таму"
 msgid "Yesterday"
 msgstr "Учора"
 
-#: src/utils.ts:55
-#, c-format
-msgid "%d day ago"
-msgid_plural "%d days ago"
-msgstr[0] "%d дзень таму"
-msgstr[1] "%d дні таму"
-msgstr[2] "%d дзён таму"
-
 #: src/utils.ts:57
 msgid "Last week"
 msgstr "На мінулым тыдні"
-
-#: src/utils.ts:59
-#, c-format
-msgid "%d week ago"
-msgid_plural "%d weeks ago"
-msgstr[0] "%d тыдзень таму"
-msgstr[1] "%d тыдні таму"
-msgstr[2] "%d тыдняў таму"
 
 #: src/utils.ts:63
 msgid "Last month"
 msgstr "У мінулым месяцы"
 
-#: src/utils.ts:65
-#, c-format
-msgid "%d month ago"
-msgid_plural "%d months ago"
-msgstr[0] "%d месяц таму"
-msgstr[1] "%d месяцы таму"
-msgstr[2] "%d месяцаў таму"
-
 #: src/utils.ts:69
 msgid "Last year"
 msgstr "За апошні год"
 
-#: src/utils.ts:72
-#, c-format
-msgid "%d year ago"
-msgid_plural "%d years ago"
-msgstr[0] "%d год таму"
-msgstr[1] "%d гады таму"
-msgstr[2] "%d гадоў таму"
+#: src/window.ts:114
+#, javascript-format
+msgid "\"%s\" deleted"
+msgstr "«%s» выдалены"
 
 #: src/window.ts:116
 msgid "Recording deleted"
@@ -377,3 +350,31 @@ msgstr "Запіс выдалены"
 #: src/window.ts:224
 msgid "Undo"
 msgstr "Адрабіць"
+
+#, c-format
+#~ msgid "%d day ago"
+#~ msgid_plural "%d days ago"
+#~ msgstr[0] "%d дзень таму"
+#~ msgstr[1] "%d дні таму"
+#~ msgstr[2] "%d дзён таму"
+
+#, c-format
+#~ msgid "%d week ago"
+#~ msgid_plural "%d weeks ago"
+#~ msgstr[0] "%d тыдзень таму"
+#~ msgstr[1] "%d тыдні таму"
+#~ msgstr[2] "%d тыдняў таму"
+
+#, c-format
+#~ msgid "%d month ago"
+#~ msgid_plural "%d months ago"
+#~ msgstr[0] "%d месяц таму"
+#~ msgstr[1] "%d месяцы таму"
+#~ msgstr[2] "%d месяцаў таму"
+
+#, c-format
+#~ msgid "%d year ago"
+#~ msgid_plural "%d years ago"
+#~ msgstr[0] "%d год таму"
+#~ msgstr[1] "%d гады таму"
+#~ msgstr[2] "%d гадоў таму"
