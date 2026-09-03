@@ -1,15 +1,15 @@
 # Hungarian translation for gnome-sound-recorder.
-# Copyright (C) 2013, 2014, 2016, 2017, 2019, 2021, 2024. Free Software Foundation, Inc.
+# Copyright (C) 2013, 2014, 2016, 2017, 2019, 2021, 2024, 2026 Free Software Foundation, Inc.
 # This file is distributed under the same license as the gnome-sound-recorder package.
 #
 # Gabor Kelemen <kelemeng at gnome dot hu>, 2013, 2014.
-# Balázs Úr <ur.balazs at fsf dot hu>, 2014, 2016, 2017, 2019, 2021, 2024.
+# Balázs Úr <ur.balazs at fsf dot hu>, 2014, 2016, 2017, 2019, 2021, 2024, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: gnome-sound-recorder master\n"
-"Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/vocalis/-/issues\n"
-"POT-Creation-Date: 2024-03-15 07:11+0000\n"
-"PO-Revision-Date: 2024-05-26 11:09+0200\n"
+"Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/vocalis/issues/\n"
+"POT-Creation-Date: 2025-03-15 23:19+0000\n"
+"PO-Revision-Date: 2026-09-03 21:58+0200\n"
 "Last-Translator: Balázs Úr <ur.balazs at fsf dot hu>\n"
 "Language-Team: Hungarian <openscope at fsf dot hu>\n"
 "Language: hu\n"
@@ -17,20 +17,20 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Lokalize 23.08.4\n"
+"X-Generator: Lokalize 25.12.3\n"
 
-#: data/app.drey.Vocalis.desktop.in.in:4
+#: data/app.drey.Vocalis.desktop.in.in:3
 #: data/app.drey.Vocalis.metainfo.xml.in.in:5 data/ui/window.ui:10
+#: src/application.ts:50 src/application.ts:167
 msgid "Vocalis"
 msgstr "Vocalis"
 
-#: data/app.drey.Vocalis.desktop.in.in:5
+#: data/app.drey.Vocalis.desktop.in.in:4
 msgid "Record sound via the microphone and play it back"
 msgstr "Hangfelvétel a mikrofonból és lejátszás"
 
 #. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
-#: data/app.drey.Vocalis.desktop.in.in:10
-#| msgid "Audio;Application;Record;"
+#: data/app.drey.Vocalis.desktop.in.in:9
 msgid "Audio;Application;Record;Sound Recorder;"
 msgstr "Hang;Alkalmazás;Felvétel;Rögzítés;Hangrögzítő;"
 
@@ -39,37 +39,31 @@ msgid "Take notes with your voice"
 msgstr "Jegyzeteljen a hangjával"
 
 #: data/app.drey.Vocalis.metainfo.xml.in.in:10
-#| msgid ""
-#| "Sound Recorder provides a simple and modern interface that provides a "
-#| "straight-forward way to record and play audio. It allows you to do basic "
-#| "editing, and create voice memos."
 msgid ""
 "Vocalis provides a simple and modern interface that provides a straight-"
 "forward way to record and play voice memos."
 msgstr ""
-"A Vocalis egy egyszerű és modern felületet biztosít, amely egyszerű utat"
-" nyújt a hang rögzítéséhez és a hangfeljegyzések lejátszásához."
+"A Vocalis egy egyszerű és modern felületet biztosít, amely egyszerű utat "
+"nyújt a hang rögzítéséhez és a hangfeljegyzések lejátszásához."
 
 #: data/app.drey.Vocalis.metainfo.xml.in.in:14
-#| msgid ""
-#| "Sound Recorder automatically handles the saving process so that you do "
-#| "not need to worry about accidentally discarding the previous recording."
 msgid ""
 "Vocalis automatically handles the saving process so that you do not need to "
 "worry about accidentally discarding the previous recording."
 msgstr ""
-"A Vocalis automatikusan kezeli a mentési folyamatot, ezért nem kell aggódnia"
-" a korábbi felvétel véletlen eldobása miatt."
+"A Vocalis automatikusan kezeli a mentési folyamatot, ezért nem kell aggódnia "
+"a korábbi felvétel véletlen eldobása miatt."
 
 #: data/app.drey.Vocalis.metainfo.xml.in.in:18
 msgid "Supported audio formats:"
 msgstr "Támogatott hangformátumok:"
 
 #: data/app.drey.Vocalis.metainfo.xml.in.in:20
-msgid "Ogg Vorbis, Opus, FLAC, MP3 and MOV"
-msgstr "Ogg Vorbis, Opus, FLAC, MP3 és MOV"
+#| msgid "Ogg Vorbis, Opus, FLAC, MP3 and MOV"
+msgid "Opus, FLAC, MP3 and MOV"
+msgstr "Opus, FLAC, MP3 és MOV"
 
-#: data/app.drey.Vocalis.metainfo.xml.in.in:40
+#: data/app.drey.Vocalis.metainfo.xml.in.in:41
 msgid "Christopher Davis"
 msgstr "Christopher Davis"
 
@@ -140,14 +134,11 @@ msgid "Delete"
 msgstr "Törlés"
 
 #: data/ui/help-overlay.ui:40
-#| msgctxt "shortcut window"
-#| msgid "Open menu"
 msgctxt "shortcut window"
 msgid "Open Main Menu"
 msgstr "Főmenü megnyitása"
 
 #: data/ui/help-overlay.ui:46
-#| msgid "_Keyboard Shortcuts"
 msgctxt "shortcut window"
 msgid "Keyboard Shortcuts"
 msgstr "Gyorsbillentyűk"
@@ -182,19 +173,19 @@ msgctxt "shortcut window"
 msgid "Export"
 msgstr "Exportálás"
 
-#: data/ui/recorder.ui:43
+#: data/ui/recorder.ui:50
 msgid "Resume Recording"
 msgstr "Felvétel folytatása"
 
-#: data/ui/recorder.ui:61
+#: data/ui/recorder.ui:68
 msgid "Pause Recording"
 msgstr "Felvétel szüneteltetése"
 
-#: data/ui/recorder.ui:78
+#: data/ui/recorder.ui:85
 msgid "Stop Recording"
 msgstr "Felvétel leállítása"
 
-#: data/ui/recorder.ui:98
+#: data/ui/recorder.ui:105
 msgid "Delete Recording"
 msgstr "Felvétel törlése"
 
@@ -285,3 +276,84 @@ msgstr "_Gyorsbillentyűk"
 #: data/ui/window.ui:135
 msgid "About Vocalis"
 msgstr "A Vocalis névjegye"
+
+#. Translators: Replace "translator-credits" with your names, one name per line
+#: src/application.ts:184
+msgid "translator-credits"
+msgstr "Úr Balázs <ur.balazs at fsf dot hu>, 2026."
+
+#: src/recorder.ts:161
+#, javascript-format
+#| msgctxt "shortcut window"
+#| msgid "Recording"
+msgid "Recording %d"
+msgstr "Felvétel %d"
+
+#: src/recorderWidget.ts:141
+#| msgid "Delete Recording"
+msgid "Delete Recording?"
+msgstr "Törli a felvételt?"
+
+#: src/recorderWidget.ts:142
+msgid "This recording will not be saved."
+msgstr "Ez a felvétel nem lesz elmentve."
+
+#: src/recorderWidget.ts:145
+msgid "_Resume"
+msgstr "_Folytatás"
+
+#: src/recorderWidget.ts:146
+#| msgid "Delete"
+msgid "_Delete"
+msgstr "_Törlés"
+
+#: src/row.ts:139
+#| msgid "Stop Recording"
+msgid "Export Recording"
+msgstr "Felvétel exportálása"
+
+#: src/row.ts:142
+#| msgid "Export"
+msgid "_Export"
+msgstr "_Exportálás"
+
+#: src/row.ts:143
+msgid "_Cancel"
+msgstr "_Mégse"
+
+#. The fallback here should never be seen, but we want it here
+#. for type safety purposes
+#: src/utils.ts:50
+msgid "Less than a day ago"
+msgstr "Kisebb mint egy napja"
+
+#: src/utils.ts:52
+msgid "Yesterday"
+msgstr "Tegnap"
+
+#: src/utils.ts:57
+msgid "Last week"
+msgstr "Múlt héten"
+
+#: src/utils.ts:63
+msgid "Last month"
+msgstr "Múlt hónapban"
+
+#: src/utils.ts:69
+msgid "Last year"
+msgstr "Múlt évben"
+
+#: src/window.ts:114
+#, javascript-format
+msgid "\"%s\" deleted"
+msgstr "A(z) „%s” törölve"
+
+#: src/window.ts:116
+#| msgctxt "shortcut window"
+#| msgid "Recording"
+msgid "Recording deleted"
+msgstr "Felvétel törölve"
+
+#: src/window.ts:224
+msgid "Undo"
+msgstr "Visszavonás"
