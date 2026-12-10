@@ -1,0 +1,79 @@
+{
+  "nodes": {
+    "flake-parts": {
+      "inputs": {
+        "nixpkgs-lib": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796169493,
+        "narHash": "sha256-Ljl9I/IJyDOIfWQtXod8f81JnDgc4HoveQrobekrtX4=",
+        "owner": "hercules-ci",
+        "repo": "flake-parts",
+        "rev": "63bf28d1422cb81de4e64a29cb4c7b92ca5d97fc",
+        "type": "github"
+      },
+      "original": {
+        "owner": "hercules-ci",
+        "repo": "flake-parts",
+        "type": "github"
+      }
+    },
+    "gi-types": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1742080913,
+        "narHash": "sha256-fKGllq/f2suA47ovMYt3YOK8+cw7q4ieUSdyeo1f2Ns=",
+        "ref": "refs/heads/nightly",
+        "rev": "689f364e13cd52e7f603c6eb464f553b98d6393f",
+        "revCount": 17,
+        "type": "git",
+        "url": "https://gitlab.gnome.org/BrainBlasted/gi-typescript-definitions.git"
+      },
+      "original": {
+        "rev": "689f364e13cd52e7f603c6eb464f553b98d6393f",
+        "type": "git",
+        "url": "https://gitlab.gnome.org/BrainBlasted/gi-typescript-definitions.git"
+      }
+    },
+    "import-tree": {
+      "locked": {
+        "lastModified": 1788467110,
+        "narHash": "sha256-ljEMTXP/rH0tOvDzc9gzwww6KcHRPRnEHzd9lK48V7s=",
+        "owner": "vic",
+        "repo": "import-tree",
+        "rev": "eb1b52eaecc57f7c136d07ae8a93e724dfecac46",
+        "type": "github"
+      },
+      "original": {
+        "owner": "vic",
+        "repo": "import-tree",
+        "type": "github"
+      }
+    },
+    "nixpkgs": {
+      "locked": {
+        "lastModified": 1796739320,
+        "narHash": "sha256-/x8d4PRON8Hla+QqnVZEWD9ltn1/F8QF506et/fsdSc=",
+        "rev": "9215894a320ddc5c43b6bae70a5aee66b7fe061a",
+        "type": "tarball",
+        "url": "https://releases.nixos.org/nixpkgs/nixpkgs-27.05pre1138872.9215894a320d/nixexprs.tar.xz"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://nixos.org/channels/nixpkgs-unstable/nixexprs.tar.xz"
+      }
+    },
+    "root": {
+      "inputs": {
+        "flake-parts": "flake-parts",
+        "gi-types": "gi-types",
+        "import-tree": "import-tree",
+        "nixpkgs": "nixpkgs"
+      }
+    }
+  },
+  "root": "root",
+  "version": 7
+}

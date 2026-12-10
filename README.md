@@ -24,3 +24,37 @@ To build the development version of Vocalis and hack on the code
 see the [general guide](https://wiki.gnome.org/Newcomers/BuildProject)
 for building GNOME apps with Flatpak and GNOME Builder.
 
+### Building with Nix
+
+This fork wraps the upstream Meson project in a Nix flake. The upstream build is
+not modified; the flake supplies its dependencies and installs the result.
+
+```sh
+nix build            # result/bin/vocalis
+nix run              # build and launch
+nix develop          # devshell with meson, ninja, tsc, gjs and GTK4
+```
+
+Inside the devshell the upstream commands work as they always did:
+
+```sh
+meson setup build
+meson compile -C build
+meson test -C build
+npm run typecheck
+```
+
+`tsc` is TypeScript 5 from nixpkgs (`typescript_5`), because upstream's
+`tsconfig.json` uses `baseUrl` and `moduleResolution: node`, both removed in
+TypeScript 7. The `gi-types` submodule must be checked out for the type
+definitions:
+
+```sh
+git submodule update --init
+```
+
+`nix build` does not need that step: the flake pins the same `gi-types` commit as
+its own input. See [FORK.md](FORK.md) for why this fork exists and how to keep it
+in sync with upstream.
+
+

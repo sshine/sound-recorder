@@ -7,3 +7,6 @@ node_modules/
 .vscode/
 .fenv/
 .flatpak-builder/
+/build/
+/result
+/.direnv/
