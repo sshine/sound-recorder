@@ -25,6 +25,7 @@
         packages = with pkgs; [
           nodejs # npm install, npx eslint
           jq # reading meson introspection output by hand
+          just # the release recipes
         ];
 
         # `npm run typecheck` runs `tsc --strict` from package.json, which is the

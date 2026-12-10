@@ -57,4 +57,17 @@ git submodule update --init
 its own input. See [FORK.md](FORK.md) for why this fork exists and how to keep it
 in sync with upstream.
 
+### Release
+
+The release artifact is a single-file AppImage built by the flake. It carries
+the GJS, GTK, libadwaita and GStreamer runtime, so it runs without Nix.
+
+```sh
+just appimage v0.1.0
+```
+
+This writes `dist/vocalis-v0.1.0-$(uname -m).AppImage` and its `.sha256`. A
+`v*` tag runs `.github/workflows/release.yml`, builds the same artifact and
+publishes it as a GitHub Release.
+
 

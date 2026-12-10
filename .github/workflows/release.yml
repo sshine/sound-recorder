@@ -1,0 +1,46 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  # A manual run builds the AppImage without publishing a release. It is useful
+  # for checking that a tag's packaging still works before the tag exists.
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Release tag to build, e.g. v0.1.0'
+        required: true
+
+jobs:
+  appimage:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      RELEASE_VERSION: ${{ inputs.version || github.ref_name }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0, 2026-07-16
+
+      - uses: nixbuild/nix-quick-install-action@9f63be77f412a248c9d9a65a4c82cf066cdf8f0c # v35, 2026-06-17
+
+      - name: Build the AppImage
+        run: nix build .#vocalis-appimage
+
+      - name: Name the artifact and write its checksum
+        run: |
+          mkdir -p dist
+          name="vocalis-${RELEASE_VERSION}-x86_64.AppImage"
+          cp -fL result "dist/$name"
+          ( cd dist && sha256sum "$name" > "$name.sha256" )
+
+      - name: Create GitHub Release
+        if: github.event_name == 'push'
+        uses: softprops/action-gh-release@3d0d9888cb7fd7b750713d6e236d1fcb99157228 # v3.0.2, 2026-07-13
+        with:
+          generate_release_notes: true
+          files: |
+            dist/*.AppImage
+            dist/*.AppImage.sha256
