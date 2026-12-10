@@ -1,10 +1,17 @@
 /* exported Row */
 import Gdk from "gi://Gdk?version=4.0";
 import Gio from "gi://Gio";
+import GLib from "gi://GLib";
 import GObject from "gi://GObject";
 import Gtk from "gi://Gtk?version=4.0";
 
+import { PendingTranscriptions } from "./pendingTranscriptions.js";
 import { Recording } from "./recording.js";
+import {
+    TranscriberClient,
+    type JobView,
+    type TranscribeMode,
+} from "./transcriber.js";
 import { displayDateTime, formatTime } from "./utils.js";
 import { WaveForm, WaveType } from "./waveform.js";
 
@@ -26,6 +33,9 @@ export class Row extends Gtk.ListBoxRow {
     private _playbackControls!: Gtk.Box;
     private _playBtn!: Gtk.Button;
     private _pauseBtn!: Gtk.Button;
+    private _transcribeBtn!: Gtk.Button;
+    private _transcribeStack!: Gtk.Stack;
+    private _transcribeSpinner!: Gtk.Spinner;
 
     public recording: Recording;
     private _expanded: boolean;
@@ -40,7 +50,14 @@ export class Row extends Gtk.ListBoxRow {
     private renameAction: Gio.SimpleAction;
     private pauseAction: Gio.SimpleAction;
     private playAction: Gio.SimpleAction;
+    private transcribeAction: Gio.SimpleAction;
     private keyController: Gtk.EventControllerKey;
+
+    private transcriber?: TranscriberClient;
+    private transcribeJobId?: string;
+    private transcribeMode: TranscribeMode = "transcribe";
+    private transcribeTimeout?: number;
+    private transcribePolling = false;
 
     static {
         GObject.registerClass(
@@ -60,6 +77,9 @@ export class Row extends Gtk.ListBoxRow {
                     "saveBtn",
                     "playBtn",
                     "pauseBtn",
+                    "transcribeBtn",
+                    "transcribeStack",
+                    "transcribeSpinner",
                 ],
                 Signals: {
                     play: { param_types: [GObject.TYPE_STRING] },
@@ -67,6 +87,7 @@ export class Row extends Gtk.ListBoxRow {
                     "seek-backward": {},
                     "seek-forward": {},
                     deleted: {},
+                    transcribed: { param_types: [GObject.TYPE_STRING] },
                 },
                 Properties: {
                     expanded: GObject.ParamSpec.boolean(
@@ -90,6 +111,17 @@ export class Row extends Gtk.ListBoxRow {
         this._expanded = false;
         this._editMode = false;
         this._state = RowState.Paused;
+
+        const transcriberUrl = GLib.getenv("TRANSCRIBER_URL");
+        if (transcriberUrl) {
+            this.transcriber = new TranscriberClient(
+                transcriberUrl,
+                GLib.getenv("TRANSCRIBER_TOKEN"),
+            );
+            this._transcribeBtn.visible = true;
+        } else {
+            this._transcribeBtn.visible = false;
+        }
 
         this.waveform = new WaveForm(
             {
@@ -206,9 +238,19 @@ export class Row extends Gtk.ListBoxRow {
 
         const deleteAction = new Gio.SimpleAction({ name: "delete" });
         deleteAction.connect("activate", () => {
+            this.cancelTranscription();
             this.emit("deleted");
         });
         this.actionGroup.add_action(deleteAction);
+
+        this.transcribeAction = new Gio.SimpleAction({
+            name: "transcribe",
+            enabled: this.transcriber !== undefined,
+        });
+        this.transcribeAction.connect("activate", () => {
+            void this.transcribe();
+        });
+        this.actionGroup.add_action(this.transcribeAction);
 
         const seekBackAction = new Gio.SimpleAction({ name: "seek-backward" });
         seekBackAction.connect("activate", () => {
@@ -225,6 +267,15 @@ export class Row extends Gtk.ListBoxRow {
         this.actionGroup.add_action(seekForwardAction);
 
         this.insert_action_group("recording", this.actionGroup);
+
+        const pending = PendingTranscriptions.getDefault().find(
+            this.recording.uri,
+        );
+        if (pending && this.transcriber) {
+            this.transcribeMode = pending.mode;
+            this.transcribeJobId = pending.jobId;
+            this.beginPolling();
+        }
 
         this.waveform.connect("gesture-pressed", () => {
             this.pauseAction.activate(null);
@@ -278,6 +329,230 @@ export class Row extends Gtk.ListBoxRow {
         }
     }
 
+    public stopTranscriptionPolling(): void {
+        if (this.transcribeTimeout) {
+            GLib.source_remove(this.transcribeTimeout);
+            this.transcribeTimeout = undefined;
+        }
+    }
+
+    public cancelTranscription(): void {
+        this.stopTranscriptionPolling();
+        if (this.transcribeJobId && this.transcriber) {
+            void this.transcriber
+                .cancel(this.transcribeJobId)
+                .catch((error: unknown) => {
+                    log(`Could not cancel transcription: ${error}`);
+                });
+        }
+        this.transcribeJobId = undefined;
+        PendingTranscriptions.getDefault().remove(this.recording.uri);
+        this.setTranscribing(false);
+    }
+
+    private async transcribe(): Promise<void> {
+        if (!this.transcriber || this.transcribeJobId) return;
+        this.transcribeMode =
+            GLib.getenv("TRANSCRIBER_MODE") === "full" ? "full" : "transcribe";
+        this.setTranscribing(true);
+        try {
+            const job = await this.transcriber.submit(this.recording.file, {
+                mode: this.transcribeMode,
+                formats: ["txt", "srt", "md"],
+            });
+            this.transcribeJobId = job.id;
+            PendingTranscriptions.getDefault().add({
+                jobId: job.id,
+                recordingUri: this.recording.uri,
+                inputName: this.recording.name ?? job.id,
+                mode: this.transcribeMode,
+                submittedAt: new Date().toISOString(),
+            });
+            this.beginPolling();
+        } catch (error) {
+            this.setTranscribing(false);
+            this.emit(
+                "transcribed",
+                _("Transcription failed: %s").format(errorMessage(error)),
+            );
+        }
+    }
+
+    private beginPolling(): void {
+        if (!this.transcriber) return;
+        this.setTranscribing(true);
+        if (this.transcribeTimeout) return;
+        this.transcribeTimeout = GLib.timeout_add_seconds(
+            GLib.PRIORITY_DEFAULT,
+            1,
+            () => {
+                void this.pollTranscription();
+                return GLib.SOURCE_CONTINUE;
+            },
+        );
+        void this.pollTranscription();
+    }
+
+    private async pollTranscription(): Promise<void> {
+        if (
+            !this.transcriber ||
+            !this.transcribeJobId ||
+            this.transcribePolling
+        )
+            return;
+        const jobId = this.transcribeJobId;
+        this.transcribePolling = true;
+        try {
+            const view = await this.transcriber.get(jobId);
+            this.updateProgress(view);
+            if (view.status === "completed") {
+                await this.downloadResult(view);
+                this.finish(
+                    true,
+                    _('Transcript saved next to "%s"').format(
+                        this.recording.name ?? "",
+                    ),
+                );
+            } else if (
+                view.status === "failed" ||
+                view.status === "cancelled"
+            ) {
+                this.finish(
+                    false,
+                    view.error ??
+                        _("Transcription %s").format(view.status),
+                );
+            }
+        } catch (error) {
+            this.finish(
+                false,
+                _("Transcription service unreachable: %s").format(
+                    errorMessage(error),
+                ),
+                true,
+            );
+        } finally {
+            this.transcribePolling = false;
+        }
+    }
+
+    private async downloadResult(view: JobView): Promise<void> {
+        const parent = this.recording.file.get_parent();
+        if (!parent) throw new Error("the recording has no parent directory");
+        const stem = this.recording.stem;
+
+        const primary: Array<[string, string]> = [
+            ["txt", "txt"],
+            ["srt", "srt"],
+            ["md", "md"],
+        ];
+        for (const [artifact, extension] of primary) {
+            await this.downloadArtifact(
+                view.id,
+                artifact,
+                parent.get_child(`${stem}.${extension}`),
+            );
+        }
+
+        const bundle = parent.get_child(`${stem}.transcriber`);
+        try {
+            bundle.make_directory_with_parents(null);
+        } catch (error) {
+            if (
+                !(
+                    error instanceof GLib.Error &&
+                    error.matches(
+                        Gio.IOErrorEnum,
+                        Gio.IOErrorEnum.EXISTS,
+                    )
+                )
+            ) {
+                throw error;
+            }
+        }
+
+        const analysis = ["transcript.json", "vad.csv"];
+        if (this.transcribeMode === "full") {
+            analysis.push(
+                "diarization.txt",
+                "overlaps.csv",
+                "overlaps-annotated.csv",
+                "turns.jsonl",
+            );
+        }
+        for (const name of analysis) {
+            await this.downloadArtifact(
+                view.id,
+                name,
+                bundle.get_child(name),
+            );
+        }
+    }
+
+    private async downloadArtifact(
+        jobId: string,
+        artifact: string,
+        destination: Gio.File,
+    ): Promise<boolean> {
+        if (!this.transcriber) return false;
+        const bytes = await this.transcriber.tryResult(jobId, artifact);
+        if (!bytes) return false;
+        await this.writeFile(destination, bytes);
+        return true;
+    }
+
+    private writeFile(file: Gio.File, bytes: GLib.Bytes): Promise<void> {
+        return new Promise((resolve, reject) => {
+            file.replace_contents_bytes_async(
+                bytes,
+                null,
+                false,
+                Gio.FileCreateFlags.REPLACE_DESTINATION,
+                null,
+                (object, result) => {
+                    try {
+                        object?.replace_contents_finish(result);
+                        resolve();
+                    } catch (error) {
+                        reject(error);
+                    }
+                },
+            );
+        });
+    }
+
+    private setTranscribing(active: boolean): void {
+        if (!this.transcriber) return;
+        this._transcribeStack.visible_child_name = active
+            ? "spinner"
+            : "icon";
+        this._transcribeSpinner.spinning = active;
+        this._transcribeBtn.tooltip_text = active
+            ? _("Transcribing…")
+            : _("Transcribe");
+        this.transcribeAction.enabled =
+            !active && !this._editMode && this.transcriber !== undefined;
+    }
+
+    private updateProgress(view: JobView): void {
+        const percent = Math.round(view.progress * 100);
+        this._transcribeBtn.tooltip_text = `${_("Transcribing…")} ${percent}% (${view.stage})`;
+    }
+
+    private finish(
+        success: boolean,
+        message?: string,
+        keepPending = false,
+    ): void {
+        this.stopTranscriptionPolling();
+        this.transcribeJobId = undefined;
+        if (!keepPending)
+            PendingTranscriptions.getDefault().remove(this.recording.uri);
+        this.setTranscribing(false);
+        if (message) this.emit("transcribed", message);
+        if (!success) log(`Transcription did not finish: ${message}`);
+    }
+
     public set editMode(state: boolean) {
         this._mainStack.visible_child_name = state ? "edit" : "display";
         this._editMode = state;
@@ -300,6 +575,11 @@ export class Row extends Gtk.ListBoxRow {
                 someAction.enabled = !state;
             }
         }
+
+        this.transcribeAction.enabled =
+            !state &&
+            this.transcribeJobId === undefined &&
+            this.transcriber !== undefined;
     }
 
     public get editMode(): boolean {
@@ -337,4 +617,9 @@ export class Row extends Gtk.ListBoxRow {
     public get state(): RowState {
         return this._state;
     }
+}
+
+function errorMessage(error: unknown): string {
+    if (error instanceof Error) return error.message;
+    return String(error);
 }

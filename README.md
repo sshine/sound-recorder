@@ -57,6 +57,24 @@ git submodule update --init
 its own input. See [FORK.md](FORK.md) for why this fork exists and how to keep it
 in sync with upstream.
 
+### Transcription
+
+A finished recording can be sent to a self-hosted transcription service. Point
+the app at it and press the microphone button to the left of the download
+button:
+
+```sh
+TRANSCRIBER_URL=http://127.0.0.1:8720 nix run
+```
+
+The service is [transcriber](https://github.com/sshine/transcriber); it runs
+Whisper and optional speaker diarization locally. `TRANSCRIBER_TOKEN` is used
+when the endpoint requires a bearer token. The default button mode is a fast
+transcript; set `TRANSCRIBER_MODE=full` to request diarization, overlaps and
+turn-taking. Transcripts are written beside the audio, with the canonical
+`transcript.json` and analysis artifacts in `<stem>.transcriber/`. Pending jobs
+are resumed on the next launch if the app was closed while they were running.
+
 ### Release
 
 The release artifact is a single-file AppImage built by the flake. It carries

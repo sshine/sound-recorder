@@ -96,6 +96,12 @@ export class Recording extends GObject.Object {
         return this._file.get_basename();
     }
 
+    public get stem(): string {
+        const name = this.name ?? "recording";
+        const dot = name.lastIndexOf(".");
+        return dot > 0 ? name.slice(0, dot) : name;
+    }
+
     public set name(filename: string | null) {
         if (filename && filename !== this.name) {
             this._file = this._file.set_display_name(filename, null);

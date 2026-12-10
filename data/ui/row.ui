@@ -214,6 +214,42 @@
                                   <object class="GtkBox">
                                     <property name="spacing">8</property>
                                     <child>
+                                      <object class="GtkButton" id="transcribeBtn">
+                                        <property name="valign">center</property>
+                                        <property name="halign">center</property>
+                                        <property name="receives_default">True</property>
+                                        <property name="tooltip_text" translatable="yes">Transcribe</property>
+                                        <property name="action_name">recording.transcribe</property>
+                                        <child>
+                                          <object class="GtkStack" id="transcribeStack">
+                                            <child>
+                                              <object class="GtkStackPage">
+                                                <property name="name">icon</property>
+                                                <property name="child">
+                                                  <object class="GtkImage">
+                                                    <property name="icon_name">audio-input-microphone-symbolic</property>
+                                                  </object>
+                                                </property>
+                                              </object>
+                                            </child>
+                                            <child>
+                                              <object class="GtkStackPage">
+                                                <property name="name">spinner</property>
+                                                <property name="child">
+                                                  <object class="GtkSpinner" id="transcribeSpinner">
+                                                    <property name="spinning">False</property>
+                                                  </object>
+                                                </property>
+                                              </object>
+                                            </child>
+                                          </object>
+                                        </child>
+                                        <style>
+                                          <class name="circular"/>
+                                        </style>
+                                      </object>
+                                    </child>
+                                    <child>
                                       <object class="GtkButton">
                                         <property name="valign">center</property>
                                         <property name="halign">center</property>

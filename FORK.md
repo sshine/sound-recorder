@@ -14,8 +14,8 @@ and adds two kinds of change:
 1. A Nix flake so the app builds and runs the same way as the other GTK apps in
    this collection, without Flatpak or GNOME Builder.
 2. Features that make recordings work as inputs to a local speech pipeline:
-   project folders, a Transcribe button that runs the `full-duplex` pipeline,
-   and an automatic title generated from the transcript.
+   project folders, a Transcribe button that forwards audio to a self-hosted
+   `transcriber` service, and an automatic title generated from the transcript.
 
 The fork is public because the Nix packaging is useful on its own. It is not
 intended to replace upstream, and bug fixes that are not about these features
@@ -49,10 +49,25 @@ Tracked in issue #2.
 
 ## Transcribe button
 
-A Transcribe button next to a finished recording runs the external `full-duplex`
-pipeline (`faster-whisper large-v3-turbo`, multilingual, CPU int8) and writes
-`.txt` and `.srt` files beside the audio. The dependency is the `full-duplex`
-checkout and its devshell, not a library in this repository. Tracked in issue #3.
+A Transcribe button sits to the left of a finished recording's download button.
+It forwards the audio to a self-hosted `transcriber` service over HTTP and polls
+for progress; the app is a client, not a pipeline runner.
+
+The endpoint comes from `TRANSCRIBER_URL`; unset means the button is hidden.
+`TRANSCRIBER_TOKEN` is optional, and `TRANSCRIBER_MODE=full` requests
+diarization instead of the default fast transcript. The service defaults decide
+the model and language, so the app stays independent of Whisper configuration.
+
+On completion the app writes `.txt`, `.srt` and `.md` beside the recording and
+puts `transcript.json` and `vad.csv` (plus diarization, overlap and turn files
+in full mode) in `<stem>.transcriber/`. Pending job ids are kept in
+`$XDG_CACHE_HOME/app.drey.Vocalis/pending-transcriptions.json`, so a transcript
+that finished while the app was closed is collected on the next launch.
+
+`libsoup_3` is a build dependency for the client. The Flatpak manifest carries
+`--share=network`; without it the sandbox cannot reach a local service. The
+`full-duplex` checkout is no longer a dependency of the button. Tracked in
+issue #3.
 
 ## Auto-title
 

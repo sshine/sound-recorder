@@ -23,6 +23,7 @@ export class RecordingsListWidget extends Adw.Bin {
                     "row-deleted": {
                         param_types: [GObject.TYPE_OBJECT, GObject.TYPE_INT],
                     },
+                    transcribed: { param_types: [GObject.TYPE_STRING] },
                 },
             },
             this,
@@ -72,6 +73,10 @@ export class RecordingsListWidget extends Adw.Bin {
         this.list.bind_model(model, (item: GObject.Object) => {
             const recording = item as Recording;
             const row = new Row(recording);
+
+            row.connect("transcribed", (_row: Row, message: string) => {
+                this.emit("transcribed", message);
+            });
 
             row.waveform.connect("gesture-pressed", () => {
                 if (!this.activePlayingRow || this.activePlayingRow !== row) {
@@ -143,6 +148,14 @@ export class RecordingsListWidget extends Adw.Bin {
         });
 
         this.list.connect("row-activated", this.rowActivated.bind(this));
+    }
+
+    public shutdown(): void {
+        for (let index = 0; ; index++) {
+            const row = this.list.get_row_at_index(index) as Row | null;
+            if (!row) break;
+            row.stopTranscriptionPolling();
+        }
     }
 
     private rowActivated(_list: Gtk.ListBox, row: Row): void {

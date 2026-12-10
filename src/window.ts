@@ -30,6 +30,7 @@ import { Recorder } from "./recorder.js";
 import { RecordingList } from "./recordingList.js";
 import { RecordingsListWidget } from "./recordingListWidget.js";
 import { RecorderWidget } from "./recorderWidget.js";
+import { PendingTranscriptions } from "./pendingTranscriptions.js";
 import { Recording } from "./recording.js";
 import { Row } from "./row.js";
 
@@ -82,6 +83,8 @@ export class Window extends Adw.ApplicationWindow {
         this.iconName = pkg.name;
         this._state = WindowState.Empty;
 
+        PendingTranscriptions.getDefault().pruneMissing();
+
         this.recorder = new Recorder();
         this.recorderWidget = new RecorderWidget(this.recorder);
         this._mainStack.add_named(this.recorderWidget, "recorder");
@@ -116,6 +119,13 @@ export class Window extends Adw.ApplicationWindow {
                     message = _("Recording deleted");
                 }
                 this.sendNotification(message, recording, index);
+            },
+        );
+
+        this.recordingListWidget.connect(
+            "transcribed",
+            (_widget: RecordingsListWidget, message: string) => {
+                this.showToast(message);
             },
         );
 
@@ -155,6 +165,7 @@ export class Window extends Adw.ApplicationWindow {
     public vfunc_close_request(): boolean {
         this.dismissUndoToasts();
         this.recordingList.cancellable.cancel();
+        this.recordingListWidget.shutdown();
         if (this.itemsSignalId)
             this.recordingList.disconnect(this.itemsSignalId);
 
@@ -195,6 +206,10 @@ export class Window extends Adw.ApplicationWindow {
         const row = this.recordingListWidget.list.get_row_at_index(0) as Row;
         row.editMode = true;
         this.state = WindowState.List;
+    }
+
+    private showToast(message: string): void {
+        this._toastOverlay.add_toast(Adw.Toast.new(message));
     }
 
     private sendNotification(

@@ -35,6 +35,7 @@ in
     gtk4
     libadwaita
     gdk-pixbuf
+    libsoup_3 # Soup 3 for the transcriber HTTP client
   ]
   ++ (with gst; [
     gstreamer
