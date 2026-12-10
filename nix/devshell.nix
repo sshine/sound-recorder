@@ -31,6 +31,9 @@
         # same compiler the Meson target uses. Keep the two on the same version.
         shellHook = ''
           echo "vocalis devshell: meson setup build && meson compile -C build"
+          if [ ! -e gi-types/index.d.ts ]; then
+            echo "gi-types is not checked out; run: git submodule update --init" >&2
+          fi
         '';
       };
     };
