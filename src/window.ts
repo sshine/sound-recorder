@@ -33,6 +33,10 @@ import { RecorderWidget } from "./recorderWidget.js";
 import { PendingTranscriptions } from "./pendingTranscriptions.js";
 import { Recording } from "./recording.js";
 import { Row } from "./row.js";
+import {
+    LiveTranscriptionService,
+    loadLiveTranscriptionConfig,
+} from "./liveTranscription.js";
 
 enum WindowState {
     Empty,
@@ -49,6 +53,7 @@ export class Window extends Adw.ApplicationWindow {
 
     private recorder: Recorder;
     private recorderWidget: RecorderWidget;
+    private liveTranscription?: LiveTranscriptionService;
     private player: GstPlayer.Player;
     private recordingList: RecordingList;
     private itemsSignalId: number;
@@ -85,7 +90,32 @@ export class Window extends Adw.ApplicationWindow {
 
         PendingTranscriptions.getDefault().pruneMissing();
 
-        this.recorder = new Recorder();
+        const liveConfig = loadLiveTranscriptionConfig();
+        this.liveTranscription = liveConfig
+            ? new LiveTranscriptionService(liveConfig)
+            : undefined;
+
+        this.recorder = new Recorder(liveConfig?.intervalSeconds);
+        if (this.liveTranscription) {
+            const service = this.liveTranscription;
+            this.recorder.connect(
+                "chunk-ready",
+                (
+                    _recorder: Recorder,
+                    path: string,
+                    startSeconds: number,
+                    endSeconds: number,
+                    final: boolean,
+                ) => {
+                    service.enqueueChunk(
+                        path,
+                        startSeconds,
+                        endSeconds,
+                        final,
+                    );
+                },
+            );
+        }
         this.recorderWidget = new RecorderWidget(this.recorder);
         this._mainStack.add_named(this.recorderWidget, "recorder");
 
@@ -175,7 +205,8 @@ export class Window extends Adw.ApplicationWindow {
                 recording.pipeline.set_state(Gst.State.NULL);
         }
 
-        this.recorder.stop();
+        this.liveTranscription?.cancel();
+        this.recorder.stop(false);
         return false;
     }
 
@@ -190,9 +221,11 @@ export class Window extends Adw.ApplicationWindow {
         if (activeRow && activeRow.editMode) activeRow.editMode = false;
 
         this.state = WindowState.Recorder;
+        this.liveTranscription?.beginSession();
     }
 
     private onRecorderCanceled(): void {
+        this.liveTranscription?.cancel();
         if (this.recordingList.get_n_items() === 0)
             this.state = WindowState.Empty;
         else this.state = WindowState.List;
@@ -202,6 +235,7 @@ export class Window extends Adw.ApplicationWindow {
         _widget: RecorderWidget,
         recording: Recording,
     ): void {
+        this.liveTranscription?.endSession();
         this.recordingList.insert(0, recording);
         const row = this.recordingListWidget.list.get_row_at_index(0) as Row;
         row.editMode = true;

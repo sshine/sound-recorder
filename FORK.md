@@ -75,6 +75,20 @@ Once a transcript exists, a title is generated through a separate text-to-title
 CLI and proposed as a rename, with the original filename as the fallback.
 Tracked in issue #4.
 
+## Live transcription
+
+While recording, the Recorder taps the raw audio into a temporary 16 kHz mono
+sidecar and emits completed chunks at a configurable interval (default 30
+seconds). A separate live transcription service serializes chunks so a slow
+backend never delays the recorder, prints timestamped chunks to stdout, and
+flushes the trailing partial chunk on stop. Local mode runs a configurable
+local command (default `whisper-cli` from whisper.cpp) and works offline on
+Linux and macOS; remote mode submits each chunk to the existing self-hosted
+transcriber service. Pause/resume, cancel and backend errors leave the recording
+audio untouched. Configuration uses `LIVE_TRANSCRIBE`,
+`LIVE_TRANSCRIBE_INTERVAL`, `LIVE_TRANSCRIBE_MODEL`, `LIVE_TRANSCRIBE_LANGUAGE`
+and `LIVE_TRANSCRIBE_COMMAND`; see `README.md`. Tracked in issue #6.
+
 # Remotes
 
 ```

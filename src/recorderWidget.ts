@@ -152,7 +152,7 @@ export class RecorderWidget extends Gtk.Box {
         dialog.set_default_response("close");
 
         dialog.connect("response::delete", () => {
-            const recording = this.recorder.stop();
+            const recording = this.recorder.stop(false);
             this.state = RecorderState.Stopped;
             if (recording) {
                 void recording.delete();

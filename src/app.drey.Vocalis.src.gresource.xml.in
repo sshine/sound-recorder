@@ -2,6 +2,7 @@
 <gresources>
   <gresource prefix="/app/drey/Vocalis@profile@/js">
     <file>application.js</file>
+    <file>liveTranscription.js</file>
     <file>main.js</file>
     <file>pendingTranscriptions.js</file>
     <file>recorder.js</file>

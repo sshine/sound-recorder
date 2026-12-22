@@ -75,6 +75,43 @@ turn-taking. Transcripts are written beside the audio, with the canonical
 `transcript.json` and analysis artifacts in `<stem>.transcriber/`. Pending jobs
 are resumed on the next launch if the app was closed while they were running.
 
+### Live transcription
+
+Live transcription is off unless `LIVE_TRANSCRIBE` is set. While a recording is
+in progress it slices the microphone audio into chunks and prints each completed
+chunk to stdout with timestamps, without blocking or modifying the recording:
+
+```sh
+LIVE_TRANSCRIBE=local LIVE_TRANSCRIBE_MODEL=/path/to/ggml-small.bin nix run
+LIVE_TRANSCRIBE=remote TRANSCRIBER_URL=http://127.0.0.1:8720 nix run
+```
+
+- `LIVE_TRANSCRIBE=local|remote` enables live transcription and selects the
+  backend. `off`, `0`, `false` or unset disables it.
+- `LIVE_TRANSCRIBE_INTERVAL` is the chunk length in seconds (default 30; use 30
+  or 60 for a live conversation log).
+- `LIVE_TRANSCRIBE_MODEL` and `LIVE_TRANSCRIBE_LANGUAGE` are optional. In local
+  mode the model is passed to the local command; in remote mode they are sent
+  to the transcriber service.
+- `LIVE_TRANSCRIBE_COMMAND` configures the local command. It is split like a
+  shell command, `{audio}` is replaced with the temporary 16 kHz mono WAV chunk
+  and `{model}` with `LIVE_TRANSCRIBE_MODEL`; if `{audio}` is omitted the WAV
+  path is appended. The default is whisper.cpp's `whisper-cli`, run as
+  `whisper-cli -nt -f <chunk.wav>` with `-m <model>` when a model is set. Any
+  local program that accepts a WAV file and prints the transcript to stdout can
+  be used, so local mode works offline on Linux and macOS. A missing command is
+  reported as an error and recording continues.
+- `LIVE_TRANSCRIBE=remote` reuses `TRANSCRIBER_URL`, `TRANSCRIBER_TOKEN` and the
+  transcriber job API from the Transcribe button. Each chunk is submitted as a
+  fast transcript job and its text is collected before the next queued chunk is
+  processed.
+
+Chunks are transcribed one at a time, so a slow backend queues later chunks
+instead of delaying the recorder. Pausing stops capturing new audio and resuming
+continues the same recording timeline; stopping flushes the trailing partial
+chunk; cancelling drops queued chunks. Backend errors are printed to stderr and
+never stop or alter the recorded audio.
+
 ### Release
 
 The release artifact is a single-file AppImage built by the flake. It carries

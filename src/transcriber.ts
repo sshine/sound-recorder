@@ -63,8 +63,9 @@ export class TranscriberClient {
     public async submit(
         file: Gio.File,
         options: JobOptions,
+        cancellable?: Gio.Cancellable | null,
     ): Promise<CreatedJob> {
-        const [bytes] = await file.load_bytes_async(null);
+        const [bytes] = await file.load_bytes_async(cancellable ?? null);
         if (!bytes) throw new Error("could not read the recording");
         const name = file.get_basename() ?? "recording";
         const message = this.message(
@@ -82,27 +83,35 @@ export class TranscriberClient {
             "application/octet-stream",
             bytes,
         );
-        const body = await this.send(message);
+        const body = await this.send(message, cancellable);
         return JSON.parse(body) as CreatedJob;
     }
 
-    public async get(id: string): Promise<JobView> {
+    public async get(
+        id: string,
+        cancellable?: Gio.Cancellable | null,
+    ): Promise<JobView> {
         const message = this.message("GET", this.url(`/v1/jobs/${id}`));
-        const body = await this.send(message);
+        const body = await this.send(message, cancellable);
         return JSON.parse(body) as JobView;
     }
 
-    public async result(id: string, format: string): Promise<GLib.Bytes> {
+    public async result(
+        id: string,
+        format: string,
+        cancellable?: Gio.Cancellable | null,
+    ): Promise<GLib.Bytes> {
         const message = this.message(
             "GET",
             this.url(`/v1/jobs/${id}/result/${format}`),
         );
-        return this.sendBytes(message);
+        return this.sendBytes(message, cancellable);
     }
 
     public async tryResult(
         id: string,
         format: string,
+        cancellable?: Gio.Cancellable | null,
     ): Promise<GLib.Bytes | null> {
         const message = this.message(
             "GET",
@@ -111,7 +120,7 @@ export class TranscriberClient {
         const bytes = await this.session.send_and_read_async(
             message,
             GLib.PRIORITY_DEFAULT,
-            null,
+            cancellable ?? null,
         );
         const status = message.get_status();
         if (status === 404) return null;
@@ -147,17 +156,23 @@ export class TranscriberClient {
         return message;
     }
 
-    private async send(message: Soup.Message): Promise<string> {
-        const bytes = await this.sendBytes(message);
+    private async send(
+        message: Soup.Message,
+        cancellable?: Gio.Cancellable | null,
+    ): Promise<string> {
+        const bytes = await this.sendBytes(message, cancellable);
         const data = bytes.get_data();
         return data ? new TextDecoder().decode(data) : "";
     }
 
-    private async sendBytes(message: Soup.Message): Promise<GLib.Bytes> {
+    private async sendBytes(
+        message: Soup.Message,
+        cancellable?: Gio.Cancellable | null,
+    ): Promise<GLib.Bytes> {
         const bytes = await this.session.send_and_read_async(
             message,
             GLib.PRIORITY_DEFAULT,
-            null,
+            cancellable ?? null,
         );
         const status = message.get_status();
         if (status < 200 || status >= 300) {

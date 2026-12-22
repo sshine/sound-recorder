@@ -16,6 +16,7 @@ app = configure_file(
 
 sources = files(
   'application.ts',
+  'liveTranscription.ts',
   'main.ts',
   'pendingTranscriptions.ts',
   'recorder.ts',
