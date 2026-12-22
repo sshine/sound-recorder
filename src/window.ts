@@ -116,7 +116,10 @@ export class Window extends Adw.ApplicationWindow {
                 },
             );
         }
-        this.recorderWidget = new RecorderWidget(this.recorder);
+        this.recorderWidget = new RecorderWidget(
+            this.recorder,
+            this.liveTranscription,
+        );
         this._mainStack.add_named(this.recorderWidget, "recorder");
 
         const dispatcher =
@@ -221,11 +224,9 @@ export class Window extends Adw.ApplicationWindow {
         if (activeRow && activeRow.editMode) activeRow.editMode = false;
 
         this.state = WindowState.Recorder;
-        this.liveTranscription?.beginSession();
     }
 
     private onRecorderCanceled(): void {
-        this.liveTranscription?.cancel();
         if (this.recordingList.get_n_items() === 0)
             this.state = WindowState.Empty;
         else this.state = WindowState.List;
@@ -235,7 +236,6 @@ export class Window extends Adw.ApplicationWindow {
         _widget: RecorderWidget,
         recording: Recording,
     ): void {
-        this.liveTranscription?.endSession();
         this.recordingList.insert(0, recording);
         const row = this.recordingListWidget.list.get_row_at_index(0) as Row;
         row.editMode = true;

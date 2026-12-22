@@ -7,6 +7,10 @@ import Gtk from "gi://Gtk?version=4.0";
 import { formatTime } from "./utils.js";
 import { WaveForm, WaveType } from "./waveform.js";
 import { Recorder } from "./recorder.js";
+import {
+    formatTimestamp,
+    type LiveTranscriptionService,
+} from "./liveTranscription.js";
 
 enum RecorderState {
     Recording,
@@ -21,9 +25,16 @@ export class RecorderWidget extends Gtk.Box {
     private _recorderTime!: Gtk.Label;
     private _pauseBtn!: Gtk.Button;
     private _resumeBtn!: Gtk.Button;
+    private _liveRevealer!: Gtk.Revealer;
+    private _liveStatus!: Gtk.Label;
+    private _liveTranscript!: Gtk.TextView;
 
     private recorder: Recorder;
     private waveform: WaveForm;
+    private liveTranscription?: LiveTranscriptionService;
+    private liveStatusMessage = "";
+    private liveStatusIsError = false;
+    private _recorderState: RecorderState = RecorderState.Stopped;
     public actionsGroup: Gio.SimpleActionGroup;
 
     static {
@@ -37,6 +48,9 @@ export class RecorderWidget extends Gtk.Box {
                     "recorderTime",
                     "pauseBtn",
                     "resumeBtn",
+                    "liveRevealer",
+                    "liveStatus",
+                    "liveTranscript",
                 ],
                 Signals: {
                     canceled: {},
@@ -50,9 +64,60 @@ export class RecorderWidget extends Gtk.Box {
         );
     }
 
-    constructor(recorder: Recorder) {
+    constructor(
+        recorder: Recorder,
+        liveTranscription?: LiveTranscriptionService,
+    ) {
         super();
         this.recorder = recorder;
+        this.liveTranscription = liveTranscription;
+
+        this._liveTranscript.wrap_mode = Gtk.WrapMode.WORD_CHAR;
+        if (this.liveTranscription) {
+            this._liveRevealer.reveal_child = true;
+            const service = this.liveTranscription;
+            service.connect(
+                "transcript",
+                (
+                    _service: LiveTranscriptionService,
+                    text: string,
+                    startSeconds: number,
+                    endSeconds: number,
+                    final: boolean,
+                    session: number,
+                ) => {
+                    if (session !== service.session) return;
+                    this.appendLiveTranscript(
+                        text,
+                        startSeconds,
+                        endSeconds,
+                        final,
+                    );
+                },
+            );
+            service.connect(
+                "status",
+                (
+                    _service: LiveTranscriptionService,
+                    message: string,
+                    isError: boolean,
+                    session: number,
+                ) => {
+                    if (session !== service.session) return;
+                    this.setLiveStatus(message, isError);
+                },
+            );
+            service.connect(
+                "finished",
+                (_service: LiveTranscriptionService, session: number) => {
+                    if (session !== service.session) return;
+                    this.setLiveStatus(_("Live transcription finished"), false);
+                },
+            );
+        } else {
+            this._liveRevealer.reveal_child = false;
+        }
+        this.renderLiveStatus();
 
         this.waveform = new WaveForm(
             {
@@ -128,10 +193,12 @@ export class RecorderWidget extends Gtk.Box {
     }
 
     private onStart(): void {
+        this.resetLiveTranscript();
         this._playbackStack.visible_child_name = "recorder-pause";
         this.state = RecorderState.Recording;
 
         this.recorder.start();
+        this.liveTranscription?.beginSession();
         this.emit("started");
     }
 
@@ -154,6 +221,8 @@ export class RecorderWidget extends Gtk.Box {
         dialog.connect("response::delete", () => {
             const recording = this.recorder.stop(false);
             this.state = RecorderState.Stopped;
+            this.liveTranscription?.cancel();
+            this.resetLiveTranscript();
             if (recording) {
                 void recording.delete();
             }
@@ -170,10 +239,65 @@ export class RecorderWidget extends Gtk.Box {
         this.state = RecorderState.Stopped;
         const recording = this.recorder.stop();
         this.waveform.destroy();
+        this.liveTranscription?.endSession();
         this.emit("stopped", recording);
     }
 
+    private appendLiveTranscript(
+        text: string,
+        startSeconds: number,
+        endSeconds: number,
+        final: boolean,
+    ): void {
+        const buffer = this._liveTranscript.buffer;
+        const prefix = buffer.get_char_count() > 0 ? "\n\n" : "";
+        const header = `[${formatTimestamp(
+            startSeconds,
+        )} - ${formatTimestamp(endSeconds)}]${final ? ` ${_("(final)")}` : ""}`;
+        const body = text.trim() || _("(no speech detected)");
+        buffer.insert(
+            buffer.get_end_iter(),
+            `${prefix}${header}\n${body}`,
+            -1,
+        );
+        this._liveTranscript.scroll_to_iter(
+            buffer.get_end_iter(),
+            0.0,
+            false,
+            0.0,
+            0.0,
+        );
+    }
+
+    private resetLiveTranscript(): void {
+        this._liveTranscript.buffer.set_text("", -1);
+        this.liveStatusMessage = "";
+        this.liveStatusIsError = false;
+        this.renderLiveStatus();
+    }
+
+    private setLiveStatus(message: string, isError: boolean): void {
+        this.liveStatusMessage = message;
+        this.liveStatusIsError = isError;
+        this.renderLiveStatus();
+    }
+
+    private renderLiveStatus(): void {
+        if (!this._liveStatus) return;
+        let message = this.liveStatusMessage || _("Live transcription");
+        if (this._recorderState === RecorderState.Paused) {
+            message = `${message} — ${_("paused")}`;
+        }
+        this._liveStatus.label = message;
+        if (this.liveStatusIsError) {
+            this._liveStatus.add_css_class("error");
+        } else {
+            this._liveStatus.remove_css_class("error");
+        }
+    }
+
     public set state(recorderState: RecorderState) {
+        this._recorderState = recorderState;
         const pauseAction = this.actionsGroup.lookup(
             "pause",
         ) as Gio.SimpleAction;
@@ -207,5 +331,6 @@ export class RecorderWidget extends Gtk.Box {
                 resumeAction.enabled = false;
                 break;
         }
+        this.renderLiveStatus();
     }
 }

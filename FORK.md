@@ -85,9 +85,13 @@ flushes the trailing partial chunk on stop. Local mode runs a configurable
 local command (default `whisper-cli` from whisper.cpp) and works offline on
 Linux and macOS; remote mode submits each chunk to the existing self-hosted
 transcriber service. Pause/resume, cancel and backend errors leave the recording
-audio untouched. Configuration uses `LIVE_TRANSCRIBE`,
+audio untouched. The recorder view displays a live transcript panel that appends
+timestamped chunks with backend status/errors, hides itself when live
+transcription is disabled, and resets on every new recording; session ids keep
+a previous recording's in-flight chunk from leaking into the new panel. The
+post-recording Transcribe button is unchanged. Configuration uses `LIVE_TRANSCRIBE`,
 `LIVE_TRANSCRIBE_INTERVAL`, `LIVE_TRANSCRIBE_MODEL`, `LIVE_TRANSCRIBE_LANGUAGE`
-and `LIVE_TRANSCRIBE_COMMAND`; see `README.md`. Tracked in issue #6.
+and `LIVE_TRANSCRIBE_COMMAND`; see `README.md`. Tracked in issues #6 and #7.
 
 # Remotes
 

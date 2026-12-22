@@ -112,6 +112,12 @@ continues the same recording timeline; stopping flushes the trailing partial
 chunk; cancelling drops queued chunks. Backend errors are printed to stderr and
 never stop or alter the recorded audio.
 
+While a recording is active, the recorder view also shows a live transcript
+panel with timestamped chunks, chunk boundaries and the current backend
+status/error. The panel is hidden when live transcription is disabled, clears
+when a new recording starts, and leaves the post-recording Transcribe button
+unchanged.
+
 ### Release
 
 The release artifact is a single-file AppImage built by the flake. It carries

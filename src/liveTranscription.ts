@@ -148,6 +148,7 @@ interface LiveChunk {
     startSeconds: number;
     endSeconds: number;
     final: boolean;
+    session: number;
 }
 
 interface LiveBackend {
@@ -405,6 +406,7 @@ export class LiveTranscriptionService extends GObject.Object {
     private queue: LiveChunk[] = [];
     private processing = false;
     private generation = 0;
+    private sessionId = 0;
     private sessionEnded = false;
     private currentCancellable?: Gio.Cancellable;
 
@@ -418,15 +420,19 @@ export class LiveTranscriptionService extends GObject.Object {
                             GObject.TYPE_DOUBLE,
                             GObject.TYPE_DOUBLE,
                             GObject.TYPE_BOOLEAN,
+                            GObject.TYPE_INT,
                         ],
                     },
                     status: {
                         param_types: [
                             GObject.TYPE_STRING,
                             GObject.TYPE_BOOLEAN,
+                            GObject.TYPE_INT,
                         ],
                     },
-                    finished: {},
+                    finished: {
+                        param_types: [GObject.TYPE_INT],
+                    },
                 },
             },
             this,
@@ -439,7 +445,12 @@ export class LiveTranscriptionService extends GObject.Object {
         this.backend = createBackend(config);
     }
 
+    public get session(): number {
+        return this.sessionId;
+    }
+
     public beginSession(): void {
+        this.sessionId++;
         this.sessionEnded = false;
         const warning = this.backend.validate();
         if (warning) this.reportStatus(warning, true);
@@ -487,6 +498,7 @@ export class LiveTranscriptionService extends GObject.Object {
             startSeconds,
             endSeconds,
             final,
+            session: this.sessionId,
         });
         void this.processQueue();
     }
@@ -507,6 +519,7 @@ export class LiveTranscriptionService extends GObject.Object {
                         chunk.startSeconds,
                     )} - ${formatTimestamp(chunk.endSeconds)}…`,
                     false,
+                    chunk.session,
                 );
                 const cancellable = new Gio.Cancellable();
                 this.currentCancellable = cancellable;
@@ -534,8 +547,13 @@ export class LiveTranscriptionService extends GObject.Object {
                         chunk.startSeconds,
                         chunk.endSeconds,
                         chunk.final,
+                        chunk.session,
                     );
-                    this.reportStatus(this.readyStatus(), false);
+                    this.reportStatus(
+                        this.readyStatus(),
+                        false,
+                        chunk.session,
+                    );
                 } catch (error) {
                     if (
                         generation !== this.generation ||
@@ -546,7 +564,7 @@ export class LiveTranscriptionService extends GObject.Object {
                     const message = `live transcription error: ${errorMessage(
                         error,
                     )}`;
-                    this.reportStatus(message, true);
+                    this.reportStatus(message, true, chunk.session);
                 } finally {
                     if (this.currentCancellable === cancellable) {
                         this.currentCancellable = undefined;
@@ -566,7 +584,7 @@ export class LiveTranscriptionService extends GObject.Object {
     private maybeFinish(): void {
         if (this.sessionEnded && !this.processing && this.queue.length === 0) {
             this.sessionEnded = false;
-            this.emit("finished");
+            this.emit("finished", this.sessionId);
         }
     }
 
@@ -576,8 +594,12 @@ export class LiveTranscriptionService extends GObject.Object {
         }s chunks)`;
     }
 
-    private reportStatus(message: string, isError: boolean): void {
+    private reportStatus(
+        message: string,
+        isError: boolean,
+        session = this.sessionId,
+    ): void {
         if (isError) printerr(`[live] ${message}`);
-        this.emit("status", message, isError);
+        this.emit("status", message, isError, session);
     }
 }

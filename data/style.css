@@ -27,3 +27,11 @@ button.large {
 .recording-row {
   padding: 0;
 }
+
+.live-transcript {
+  font-family: monospace;
+}
+
+.live-status.error {
+  color: var(--destructive-color);
+}
